@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     artifact_dir: Path = PROJECT_ROOT / "models" / "artifacts"
     results_dir: Path = PROJECT_ROOT / "recoverai" / "results"
     api_token: str | None = None          # when set, X-API-Token is required
-    cors_origins: list[str] = ["http://localhost:5173"]
+    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
 
 @lru_cache

@@ -156,3 +156,49 @@ class SeedRequest(BaseModel):
 class SeedOut(BaseModel):
     seeded: int
     message: str
+
+
+class RecommendationRequest(BaseModel):
+    case_ids: list[str] = Field(min_length=1, max_length=200)
+
+
+class RecommendationItem(BaseModel):
+    case_id: str
+    candidates: list[CandidateOut]
+    policy_decisions: list[PolicyDecision]
+    chosen_action: str
+    amount_at_risk: float
+    cause: str
+    failure_severity: str | None
+    recovery_probability: float | None
+
+
+class RecommendationsResponse(BaseModel):
+    items: list[RecommendationItem]
+
+
+class OutcomeByAction(BaseModel):
+    action: str
+    total_cases: int
+    recovered_cases: int
+    recovery_rate: float
+    total_recovered: float
+    total_net_recovery: float
+    avg_recovered_per_case: float
+
+
+class OutcomeByCause(BaseModel):
+    cause: str
+    total_cases: int
+    recovered_cases: int
+    recovery_rate: float
+    total_recovered: float
+    total_net_recovery: float
+    top_action: str | None
+
+
+class QueueOutcomesResponse(BaseModel):
+    by_action: list[OutcomeByAction]
+    by_cause: list[OutcomeByCause]
+    overall_recovery_rate: float
+    overall_net_recovery: float

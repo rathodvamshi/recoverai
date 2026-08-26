@@ -535,6 +535,99 @@
         "title": "HealthOut",
         "type": "object"
       },
+      "OutcomeByAction": {
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "avg_recovered_per_case": {
+            "title": "Avg Recovered Per Case",
+            "type": "number"
+          },
+          "recovered_cases": {
+            "title": "Recovered Cases",
+            "type": "integer"
+          },
+          "recovery_rate": {
+            "title": "Recovery Rate",
+            "type": "number"
+          },
+          "total_cases": {
+            "title": "Total Cases",
+            "type": "integer"
+          },
+          "total_net_recovery": {
+            "title": "Total Net Recovery",
+            "type": "number"
+          },
+          "total_recovered": {
+            "title": "Total Recovered",
+            "type": "number"
+          }
+        },
+        "required": [
+          "action",
+          "total_cases",
+          "recovered_cases",
+          "recovery_rate",
+          "total_recovered",
+          "total_net_recovery",
+          "avg_recovered_per_case"
+        ],
+        "title": "OutcomeByAction",
+        "type": "object"
+      },
+      "OutcomeByCause": {
+        "properties": {
+          "cause": {
+            "title": "Cause",
+            "type": "string"
+          },
+          "recovered_cases": {
+            "title": "Recovered Cases",
+            "type": "integer"
+          },
+          "recovery_rate": {
+            "title": "Recovery Rate",
+            "type": "number"
+          },
+          "top_action": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top Action"
+          },
+          "total_cases": {
+            "title": "Total Cases",
+            "type": "integer"
+          },
+          "total_net_recovery": {
+            "title": "Total Net Recovery",
+            "type": "number"
+          },
+          "total_recovered": {
+            "title": "Total Recovered",
+            "type": "number"
+          }
+        },
+        "required": [
+          "cause",
+          "total_cases",
+          "recovered_cases",
+          "recovery_rate",
+          "total_recovered",
+          "total_net_recovery",
+          "top_action"
+        ],
+        "title": "OutcomeByCause",
+        "type": "object"
+      },
       "PaymentOut": {
         "properties": {
           "already_captured": {
@@ -745,6 +838,40 @@
         "title": "PolicyOut",
         "type": "object"
       },
+      "QueueOutcomesResponse": {
+        "properties": {
+          "by_action": {
+            "items": {
+              "$ref": "#/components/schemas/OutcomeByAction"
+            },
+            "title": "By Action",
+            "type": "array"
+          },
+          "by_cause": {
+            "items": {
+              "$ref": "#/components/schemas/OutcomeByCause"
+            },
+            "title": "By Cause",
+            "type": "array"
+          },
+          "overall_net_recovery": {
+            "title": "Overall Net Recovery",
+            "type": "number"
+          },
+          "overall_recovery_rate": {
+            "title": "Overall Recovery Rate",
+            "type": "number"
+          }
+        },
+        "required": [
+          "by_action",
+          "by_cause",
+          "overall_recovery_rate",
+          "overall_net_recovery"
+        ],
+        "title": "QueueOutcomesResponse",
+        "type": "object"
+      },
       "QueueStats": {
         "properties": {
           "amount_at_risk_total": {
@@ -817,6 +944,108 @@
           "count"
         ],
         "title": "ReasonCount",
+        "type": "object"
+      },
+      "RecommendationItem": {
+        "properties": {
+          "amount_at_risk": {
+            "title": "Amount At Risk",
+            "type": "number"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateOut"
+            },
+            "title": "Candidates",
+            "type": "array"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "cause": {
+            "title": "Cause",
+            "type": "string"
+          },
+          "chosen_action": {
+            "title": "Chosen Action",
+            "type": "string"
+          },
+          "failure_severity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure Severity"
+          },
+          "policy_decisions": {
+            "items": {
+              "$ref": "#/components/schemas/PolicyDecision"
+            },
+            "title": "Policy Decisions",
+            "type": "array"
+          },
+          "recovery_probability": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recovery Probability"
+          }
+        },
+        "required": [
+          "case_id",
+          "candidates",
+          "policy_decisions",
+          "chosen_action",
+          "amount_at_risk",
+          "cause",
+          "failure_severity",
+          "recovery_probability"
+        ],
+        "title": "RecommendationItem",
+        "type": "object"
+      },
+      "RecommendationRequest": {
+        "properties": {
+          "case_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Case Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "case_ids"
+        ],
+        "title": "RecommendationRequest",
+        "type": "object"
+      },
+      "RecommendationsResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RecommendationItem"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "RecommendationsResponse",
         "type": "object"
       },
       "SeedOut": {
@@ -1030,6 +1259,48 @@
           }
         },
         "summary": "List Cases",
+        "tags": [
+          "cases"
+        ]
+      }
+    },
+    "/api/cases/recommendations": {
+      "post": {
+        "description": "Batch candidate recommendations for queue rows - uses existing decision logic.",
+        "operationId": "batch_recommendations_api_cases_recommendations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecommendationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendationsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Batch Recommendations",
         "tags": [
           "cases"
         ]
@@ -1281,6 +1552,28 @@
         "summary": "Update Policy",
         "tags": [
           "policy"
+        ]
+      }
+    },
+    "/api/queue/outcomes": {
+      "get": {
+        "description": "Aggregate recovery outcomes by intervention/action and by cause.",
+        "operationId": "outcomes_api_queue_outcomes_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueOutcomesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Outcomes",
+        "tags": [
+          "queue"
         ]
       }
     },

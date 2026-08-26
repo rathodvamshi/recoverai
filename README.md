@@ -145,12 +145,20 @@ uvicorn apps.api.main:app --reload      # from the project root; docs at /docs
 ```
 
 Endpoints under `/api`: health, queue stats, case list/detail, live candidate
-preview (no side effects), policy-bound execute with full audit persistence,
-GET/PUT Policy Center config, committed lab report, admin seeding.
+preview (no side effects), batch recommendations, recovery outcomes,
+policy-bound execute with full audit persistence, GET/PUT Policy Center config,
+committed lab report, admin seeding. The web dashboard labels this provider as
+`RecoverAI Simulator`: recovered amounts are simulated outcomes, not live
+Razorpay transactions.
 Optional auth via `RECOVERAI_API_TOKEN` (+`X-API-Token` header); CORS open to
 `localhost:5173` for the upcoming dashboard. The checked-in contract lives at
 `apps/api/openapi.json` (refresh: `python -m scripts.export_openapi`; a test
 fails if it drifts from code).
+
+During local development, a browser preflight is expected to return `200` for
+allowed `OPTIONS` requests. A `10054` connection reset from Uvicorn can occur
+when Vite reloads or the browser cancels a request; it is a client disconnect,
+not a recovery or CORS failure, provided the health and preflight checks pass.
 
 ## Next build steps (see PRD section 40, "Build Order")
 

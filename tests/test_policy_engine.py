@@ -57,3 +57,16 @@ def test_amount_within_auto_recovery_limit_approved():
     policy = Policy()
     result = check_policy(_row(amount=policy.auto_recovery_max_amount), _cand("retry"), 0, policy)
     assert result.decision == "APPROVED"
+
+
+def test_amount_above_auto_recovery_ceiling_cannot_auto_approve():
+    policy = Policy(auto_recovery_max_amount=5000.0, approval_threshold=100000.0)
+    result = check_policy(_row(amount=83000.0), _cand("payment_link"), 0, policy)
+    assert result.decision == "APPROVAL_REQUIRED"
+    assert "auto-approval" in result.reason
+
+
+def test_stop_is_an_explicit_approved_terminal_decision():
+    result = check_policy(_row(amount=83000.0), _cand("stop"), 0, Policy())
+    assert result.decision == "APPROVED"
+    assert "no authority check" in result.reason

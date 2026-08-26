@@ -8,14 +8,23 @@ from apps.api.schemas import (
     AuditEventOut,
     CaseDetail,
     CaseSummary,
+    CandidateOut,
     CandidatesResponse,
     CasesResponse,
     CustomerOut,
     ExecuteOut,
     ExecuteRequest,
     PaymentOut,
+    PolicyDecision,
+    RecommendationItem,
+    RecommendationRequest,
+    RecommendationsResponse,
 )
-from recoverai.db.orm import AuditEvent, CaseStatus, Payment, RecoveryCase
+from recoverai.db.converter import orm_case_to_pipeline_dict
+from recoverai.db.orm import AuditEvent, CaseStatus, Customer, Payment, RecoveryCase
+from recoverai.services.orchestrator.engine import PolicyCandidate
+from recoverai.services.policy.compliance import check_policy
+from recoverai.services.recovery.optimizer import choose_best, generate_candidates
 
 router = APIRouter(prefix="/cases", tags=["cases"])
 
@@ -149,3 +158,54 @@ def execute(
     except LookupError as exc:
         raise HTTPException(status_code=404, detail=f"case '{case_id}' not found") from exc
     return ExecuteOut(**payload)
+
+
+@router.post("/recommendations", response_model=RecommendationsResponse)
+def batch_recommendations(
+    body: RecommendationRequest,
+    session: Session = Depends(get_session),
+    model=Depends(get_model),
+) -> RecommendationsResponse:
+    """Batch candidate recommendations for queue rows - uses existing decision logic."""
+    _require_model(model)
+    policy = load_policy(session)
+
+    # Fetch all cases with payments in one query
+    rows = (
+        session.query(RecoveryCase, Payment, Customer)
+        .join(Payment, RecoveryCase.payment_id == Payment.payment_id)
+        .join(Customer, RecoveryCase.customer_id == Customer.customer_id)
+        .filter(RecoveryCase.case_id.in_(body.case_ids))
+        .all()
+    )
+
+    items = []
+    for case, payment, customer in rows:
+        # Build observable row
+        row = orm_case_to_pipeline_dict(case, payment, customer)
+
+        # Generate candidates using existing logic
+        candidates = generate_candidates(
+            row, model, contacts_so_far=case.contacts, retry_count=payment.retry_count,
+            max_retry_attempts=policy.max_retry_attempts,
+        )
+        best = choose_best(candidates)
+        decisions = []
+        for cand in candidates:
+            verdict = check_policy(row, PolicyCandidate(action=cand.action), case.contacts, policy)
+            decisions.append(PolicyDecision(action=cand.action, decision=verdict.decision, reason=verdict.reason))
+
+        items.append(RecommendationItem(
+            case_id=case.case_id,
+            candidates=[CandidateOut(**c.__dict__) for c in candidates],
+            policy_decisions=decisions,
+            chosen_action=best.action,
+            amount_at_risk=case.amount_at_risk,
+            cause=case.cause,
+            failure_severity=payment.failure_severity,
+            recovery_probability=case.recovery_probability,
+        ))
+
+    # Return items in the same order as requested
+    ordered_items = sorted(items, key=lambda x: body.case_ids.index(x.case_id))
+    return RecommendationsResponse(items=ordered_items)

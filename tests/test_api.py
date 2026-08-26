@@ -94,6 +94,34 @@ def test_queue_stats_match_generated_data(client):
     assert reason_names <= valid
 
 
+def test_financial_aggregates_obey_recovery_bounds(client):
+    body = client.get("/api/queue/stats").json()
+    assert body["recovered_total"] <= body["amount_at_risk_total"]
+    assert body["net_recovery_total"] <= body["recovered_total"]
+
+
+def test_cors_preflight_is_allowed_for_dashboard(client):
+    response = client.options(
+        "/api/queue/stats",
+        headers={
+            "Origin": "http://localhost:5173",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
+
+    loopback_response = client.options(
+        "/api/queue/stats",
+        headers={
+            "Origin": "http://127.0.0.1:5173",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+    assert loopback_response.status_code == 200
+    assert loopback_response.headers["access-control-allow-origin"] == "http://127.0.0.1:5173"
+
+
 # ---------------------------------------------------------------- cases -----
 
 def test_case_list_filters_and_pagination(client):
