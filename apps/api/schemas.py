@@ -68,6 +68,11 @@ class CaseSummary(BaseModel):
     attempts: int
     contacts: int
     strategy_name: str
+    provider: str | None = None
+    provider_payment_id: str | None = None
+    provider_order_id: str | None = None
+    provider_case_reference: str | None = None
+    provider_payment_link_id: str | None = None
 
 
 class AuditEventOut(BaseModel):
@@ -84,6 +89,20 @@ class CaseDetail(CaseSummary):
     customer: CustomerOut
     payment: PaymentOut
     audit_trail: list[AuditEventOut]
+
+
+class ProviderEventOut(BaseModel):
+    provider_event_id: str
+    event_type: str | None
+    event_id: str | None
+    provider: str | None
+    amount: float | None
+    currency: str | None
+    status: str | None
+    signature_verified: bool
+    processing_status: str
+    received_at: datetime
+    processed_at: datetime | None
 
 
 class CasesResponse(BaseModel):
@@ -195,6 +214,11 @@ class OutcomeByCause(BaseModel):
     total_recovered: float
     total_net_recovery: float
     top_action: str | None
+
+
+class ProviderEventsResponse(BaseModel):
+    case_id: str
+    items: list[ProviderEventOut]
 
 
 class QueueOutcomesResponse(BaseModel):

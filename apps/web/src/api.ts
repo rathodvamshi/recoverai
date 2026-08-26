@@ -12,6 +12,11 @@ export type CaseSummary = {
   attempts: number
   contacts: number
   strategy_name: string
+  provider: string | null
+  provider_payment_id: string | null
+  provider_order_id: string | null
+  provider_case_reference: string | null
+  provider_payment_link_id: string | null
 }
 
 export type Candidate = {
@@ -50,6 +55,25 @@ export type AuditEvent = {
   policy_result: string | null
   outcome: string | null
   timestamp: string
+}
+
+export type ProviderEvent = {
+  provider_event_id: string
+  event_type: string | null
+  event_id: string | null
+  provider: string | null
+  amount: number | null
+  currency: string | null
+  status: string | null
+  signature_verified: boolean
+  processing_status: string
+  received_at: string
+  processed_at: string | null
+}
+
+export type ProviderEventsResponse = {
+  case_id: string
+  items: ProviderEvent[]
 }
 export type QueueStats = {
   total_cases: number
@@ -91,6 +115,7 @@ export const api = {
   detail: (id: string) => request<CaseDetail>(`/cases/${id}`),
   candidates: (id: string) => request<Recommendations>(`/cases/${id}/candidates`),
   execute: (id: string) => request<{ status: string; recovered_amount: number; net_recovery: number; policy_violation: boolean; audit_trail: AuditEvent[] }>(`/cases/${id}/execute`, { method: 'POST' }),
+  providerEvents: (id: string) => request<ProviderEventsResponse>(`/cases/${id}/provider-events`),
   policy: () => request<Policy>('/policy'),
   updatePolicy: (policy: Policy) => request<Policy>('/policy', { method: 'PUT', body: JSON.stringify(policy) }),
 }

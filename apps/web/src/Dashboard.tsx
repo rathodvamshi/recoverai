@@ -330,6 +330,12 @@ function CaseDetailPage() {
     queryFn: () => api.candidates(id),
     enabled: Boolean(id),
   });
+  const providerEvents = useQuery({
+    queryKey: ["provider-events", id],
+    queryFn: () => api.providerEvents(id),
+    enabled: Boolean(id),
+    retry: false,
+  });
   const execute = useMutation({
     mutationFn: () => api.execute(id),
     onSuccess: () => {
@@ -344,6 +350,7 @@ function CaseDetailPage() {
     return <ErrorState message="This recovery case could not be found." />;
   const item = detail.data!;
   const recommendation = candidates.data!;
+  const providerItems = providerEvents.data?.items ?? [];
   const decisionFor = (action: string) =>
     recommendation.policy_decisions.find(
       (decision) => decision.action === action,
@@ -478,7 +485,54 @@ function CaseDetailPage() {
           />
         </section>
       </div>
-      <section className="panel timeline">
+              <section className="panel">
+          <PanelHeading eyebrow="Provider" heading="Payment Details" />
+          <div style={{ display: "grid", gap: "0.5rem", gridTemplateColumns: "1fr 1fr" }}>
+            <Info label="Provider" value={String((item as any)?.provider ?? "—")} />
+            <Info label="Payment ID" value={String((item as any)?.provider_payment_id ?? item.payment?.payment_id ?? "—")} />
+            <Info label="Order ID" value={String((item as any)?.provider_order_id ?? "—")} />
+            <Info label="Link ID" value={String((item as any)?.provider_payment_link_id ?? "—")} />
+            <Info label="Amount" value={"—"} />
+            <Info label="Currency" value={"INR"} />
+          </div>
+        </section>
+        <section className="panel">
+          <PanelHeading eyebrow="RecoverAI" heading="RecoverAI Outcome" />
+          <div style={{ display: "grid", gap: "0.5rem", gridTemplateColumns: "1fr 1fr" }}>
+            <Info label="Status" value={String(item.status ?? "—")} />
+            <Info label="Recovered" value={item.recovered_amount ? String(item.recovered_amount) : "—"} />
+            <Info label="Net recovery" value={item.net_recovery ? String(item.net_recovery) : "—"} />
+          </div>
+        </section>
+        <section className="panel">
+          <PanelHeading eyebrow="Traceability" heading="Provider Webhook Timeline" />
+          {providerEvents.isLoading ? (
+            <p className="muted">Loading webhook timeline…</p>
+          ) : providerEvents.error ? (
+            <p className="muted">Provider timeline unavailable.</p>
+          ) : providerItems && providerItems.length ? (
+            providerItems.map((ev: any) => (
+              <div className="timeline-row" key={ev.provider_event_id}>
+                <span className="timeline-dot" />
+                <div>
+                  <b>{ev.event_type ?? "—"}</b>
+                  <small>
+                    {ev.provider ?? "razorpay"} ·{" "}
+                    {ev.received_at ? new Date(ev.received_at).toLocaleString() : "—"}
+                  </small>
+                </div>
+                <span className="timeline-outcome">
+                  {ev.processing_status ?? "Recorded"}
+                  {ev.amount ? ` · ${money(Number(ev.amount))}` : ""}
+                  {ev.currency ? ` ${ev.currency}` : ""}
+                </span>
+              </div>
+            ))
+          ) : (
+            <p className="muted">No provider webhook events recorded for this case.</p>
+          )}
+        </section>
+        <section className="panel timeline">
         <PanelHeading eyebrow="Traceability" heading="Audit timeline" />
         {item.audit_trail.length ? (
           item.audit_trail.map((event) => (

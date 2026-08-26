@@ -16,12 +16,14 @@ from apps.api.schemas import (
     ExecuteRequest,
     PaymentOut,
     PolicyDecision,
+    ProviderEventOut,
+    ProviderEventsResponse,
     RecommendationItem,
     RecommendationRequest,
     RecommendationsResponse,
 )
 from recoverai.db.converter import orm_case_to_pipeline_dict
-from recoverai.db.orm import AuditEvent, CaseStatus, Customer, Payment, RecoveryCase
+from recoverai.db.orm import AuditEvent, CaseStatus, Customer, Payment, ProviderEvent, ProviderOperation, RecoveryCase
 from recoverai.services.orchestrator.engine import PolicyCandidate
 from recoverai.services.policy.compliance import check_policy
 from recoverai.services.recovery.optimizer import choose_best, generate_candidates
@@ -42,6 +44,11 @@ def _summary(case: RecoveryCase, payment: Payment) -> CaseSummary:
         attempts=case.attempts,
         contacts=case.contacts,
         strategy_name=case.strategy_name,
+        provider=case.provider,
+        provider_payment_id=case.provider_payment_id,
+        provider_order_id=case.provider_order_id,
+        provider_case_reference=case.provider_case_reference,
+        provider_payment_link_id=None,
     )
 
 
@@ -87,14 +94,24 @@ def case_detail(case_id: str, session: Session = Depends(get_session)) -> CaseDe
     except LookupError as exc:
         raise HTTPException(status_code=404, detail=f"case '{case_id}' not found") from exc
 
+    # Authoritative source: provider_operations.provider_link_id for this case
+    op = session.query(ProviderOperation).filter(
+        ProviderOperation.case_id == case_id,
+        ProviderOperation.operation == "payment_link",
+    ).first()
+    provider_payment_link_id = op.provider_link_id if op else None
+
     events = (
         session.query(AuditEvent)
         .filter(AuditEvent.case_id == case_id)
         .order_by(AuditEvent.timestamp.asc(), AuditEvent.id.asc())
         .all()
     )
+    summary = _summary(case, payment)
+    summary_dict = summary.model_dump()
+    summary_dict["provider_payment_link_id"] = provider_payment_link_id
     return CaseDetail(
-        **_summary(case, payment).model_dump(),
+        **summary_dict,
         customer=CustomerOut(
             customer_id=customer.customer_id,
             tenure_days=customer.tenure_days,
@@ -158,6 +175,52 @@ def execute(
     except LookupError as exc:
         raise HTTPException(status_code=404, detail=f"case '{case_id}' not found") from exc
     return ExecuteOut(**payload)
+
+
+@router.get("/{case_id}/provider-events", response_model=ProviderEventsResponse)
+def get_provider_events_for_case(
+    case_id: str,
+    session: Session = Depends(get_session),
+) -> ProviderEventsResponse:
+    case = session.query(RecoveryCase).filter(RecoveryCase.case_id == case_id).first()
+    if case is None:
+        raise HTTPException(status_code=404, detail=f"case '{case_id}' not found")
+    provider_payment_id = case.provider_payment_id
+    events = session.query(ProviderEvent).filter(
+        ProviderEvent.provider == "razorpay",
+    ).order_by(ProviderEvent.received_at.desc()).all()
+    items = []
+    for e in events:
+        norm = e.normalized_payload or {}
+        if isinstance(norm, dict):
+            event_payment_id = norm.get("provider_payment_id")
+        else:
+            event_payment_id = None
+        if provider_payment_id is not None:
+            if event_payment_id != provider_payment_id:
+                continue
+        else:
+            if event_payment_id is not None and not event_payment_id.startswith("pay_"):
+                continue
+        amount_val = norm.get("amount") if isinstance(norm, dict) else None
+        try:
+            amount_float = float(amount_val) if amount_val is not None else None
+        except (TypeError, ValueError):
+            amount_float = None
+        items.append(ProviderEventOut(
+            provider_event_id=e.provider_event_id,
+            event_type=e.event_type,
+            event_id=e.event_id,
+            provider=e.provider,
+            amount=amount_float,
+            currency=norm.get("currency") if isinstance(norm, dict) else None,
+            status=norm.get("status") if isinstance(norm, dict) else None,
+            signature_verified=e.signature_verified,
+            processing_status=e.processing_status,
+            received_at=e.received_at,
+            processed_at=e.processed_at,
+        ))
+    return ProviderEventsResponse(case_id=case_id, items=items)
 
 
 @router.post("/recommendations", response_model=RecommendationsResponse)
