@@ -137,10 +137,24 @@ for fast checks, or `RECOVERAI_SLOW=1 pytest -q` to also re-run the full
   `models/artifacts/` (`model.joblib` + provenance JSON). A missing artifact
   degrades gracefully via `services/recovery/model_store.load_model()`.
 
+## API shell (FastAPI)
+
+```bash
+pip install -e ".[api,dev]"
+uvicorn apps.api.main:app --reload      # from the project root; docs at /docs
+```
+
+Endpoints under `/api`: health, queue stats, case list/detail, live candidate
+preview (no side effects), policy-bound execute with full audit persistence,
+GET/PUT Policy Center config, committed lab report, admin seeding.
+Optional auth via `RECOVERAI_API_TOKEN` (+`X-API-Token` header); CORS open to
+`localhost:5173` for the upcoming dashboard. The checked-in contract lives at
+`apps/api/openapi.json` (refresh: `python -m scripts.export_openapi`; a test
+fails if it drifts from code).
+
 ## Next build steps (see PRD section 40, "Build Order")
 
-1. FastAPI `apps/api` shell exposing the endpoints in PRD section 27,
-   wrapping the same `generate_candidates` / `check_policy` / audit calls.
+1. ~~FastAPI shell~~ **done** (`apps/api`, Phase 5).
 2. Real Razorpay Test Mode adapter (`services/provider/`) — webhook
    signature validation, payment-state fetch, Payment Link creation —
    for a **small number** of real end-to-end demo cases (test-mode Payment
