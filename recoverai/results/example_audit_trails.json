@@ -1,0 +1,332 @@
+{
+  "baseline_retry": [
+    {
+      "event_id": "95810ad43c3e",
+      "case_id": "case_90e6f64f3f",
+      "actor_type": "system",
+      "action": "DETECTED",
+      "evidence": {
+        "amount": 66365.18,
+        "cause": "bank_server_error"
+      },
+      "policy_result": null,
+      "timestamp": 1787737161.124943,
+      "outcome": null
+    },
+    {
+      "event_id": "c53113fd86f5",
+      "case_id": "case_90e6f64f3f",
+      "actor_type": "policy",
+      "action": "POLICY_CHECK:retry",
+      "evidence": {},
+      "policy_result": "APPROVAL_REQUIRED - amount \u20b966365 exceeds approval threshold",
+      "timestamp": 1787737161.124943,
+      "outcome": null
+    },
+    {
+      "event_id": "e64614c7d3f0",
+      "case_id": "case_90e6f64f3f",
+      "actor_type": "human",
+      "action": "APPROVAL_GRANTED",
+      "evidence": {
+        "action": "retry"
+      },
+      "policy_result": null,
+      "timestamp": 1787737161.124943,
+      "outcome": "approved"
+    },
+    {
+      "event_id": "0f91f3cd25f2",
+      "case_id": "case_90e6f64f3f",
+      "actor_type": "system",
+      "action": "ACTION_EXECUTED:retry",
+      "evidence": {
+        "amount": 66365.18
+      },
+      "policy_result": null,
+      "timestamp": 1787737161.124943,
+      "outcome": "recovered"
+    },
+    {
+      "event_id": "dc52a355bf58",
+      "case_id": "case_90e6f64f3f",
+      "actor_type": "system",
+      "action": "CASE_CLOSED",
+      "evidence": {
+        "recovered_amount": 66365.18
+      },
+      "policy_result": null,
+      "timestamp": 1787737161.124943,
+      "outcome": "RECOVERED"
+    }
+  ],
+  "baseline_payment_link": [
+    {
+      "event_id": "0965ed58df36",
+      "case_id": "case_cfdb60f7a7",
+      "actor_type": "system",
+      "action": "DETECTED",
+      "evidence": {
+        "amount": 76377.78,
+        "cause": "insufficient_funds"
+      },
+      "policy_result": null,
+      "timestamp": 1787737161.9545357,
+      "outcome": null
+    },
+    {
+      "event_id": "a064a11f353a",
+      "case_id": "case_cfdb60f7a7",
+      "actor_type": "policy",
+      "action": "POLICY_CHECK:payment_link",
+      "evidence": {},
+      "policy_result": "APPROVAL_REQUIRED - amount \u20b976378 exceeds approval threshold",
+      "timestamp": 1787737161.9545357,
+      "outcome": null
+    },
+    {
+      "event_id": "529d447fd447",
+      "case_id": "case_cfdb60f7a7",
+      "actor_type": "human",
+      "action": "APPROVAL_GRANTED",
+      "evidence": {
+        "action": "payment_link"
+      },
+      "policy_result": null,
+      "timestamp": 1787737161.9545357,
+      "outcome": "approved"
+    },
+    {
+      "event_id": "c3423bce2057",
+      "case_id": "case_cfdb60f7a7",
+      "actor_type": "system",
+      "action": "ACTION_EXECUTED:payment_link",
+      "evidence": {
+        "amount": 76377.78
+      },
+      "policy_result": null,
+      "timestamp": 1787737161.9545357,
+      "outcome": "not_recovered"
+    },
+    {
+      "event_id": "35028471b356",
+      "case_id": "case_cfdb60f7a7",
+      "actor_type": "policy",
+      "action": "POLICY_CHECK:payment_link",
+      "evidence": {},
+      "policy_result": "APPROVAL_REQUIRED - amount \u20b976378 exceeds approval threshold",
+      "timestamp": 1787737161.9545357,
+      "outcome": null
+    },
+    {
+      "event_id": "c2f6c9d8ac1f",
+      "case_id": "case_cfdb60f7a7",
+      "actor_type": "human",
+      "action": "APPROVAL_GRANTED",
+      "evidence": {
+        "action": "payment_link"
+      },
+      "policy_result": null,
+      "timestamp": 1787737161.9545357,
+      "outcome": "approved"
+    },
+    {
+      "event_id": "8330dd378e30",
+      "case_id": "case_cfdb60f7a7",
+      "actor_type": "system",
+      "action": "ACTION_EXECUTED:payment_link",
+      "evidence": {
+        "amount": 76377.78
+      },
+      "policy_result": null,
+      "timestamp": 1787737161.9545357,
+      "outcome": "recovered"
+    },
+    {
+      "event_id": "2e0eb3da06b4",
+      "case_id": "case_cfdb60f7a7",
+      "actor_type": "system",
+      "action": "CASE_CLOSED",
+      "evidence": {
+        "recovered_amount": 76377.78
+      },
+      "policy_result": null,
+      "timestamp": 1787737161.9545357,
+      "outcome": "RECOVERED"
+    }
+  ],
+  "baseline_static": [
+    {
+      "event_id": "8ba01de863db",
+      "case_id": "case_1a2808d4cd",
+      "actor_type": "system",
+      "action": "DETECTED",
+      "evidence": {
+        "amount": 41984.48,
+        "cause": "bank_server_error"
+      },
+      "policy_result": null,
+      "timestamp": 1787737162.658762,
+      "outcome": null
+    },
+    {
+      "event_id": "40f1e02bf73c",
+      "case_id": "case_1a2808d4cd",
+      "actor_type": "policy",
+      "action": "POLICY_CHECK:retry",
+      "evidence": {},
+      "policy_result": "APPROVAL_REQUIRED - amount \u20b941984 exceeds approval threshold",
+      "timestamp": 1787737162.658762,
+      "outcome": null
+    },
+    {
+      "event_id": "d912852e10ad",
+      "case_id": "case_1a2808d4cd",
+      "actor_type": "human",
+      "action": "APPROVAL_GRANTED",
+      "evidence": {
+        "action": "retry"
+      },
+      "policy_result": null,
+      "timestamp": 1787737162.658762,
+      "outcome": "approved"
+    },
+    {
+      "event_id": "ca6842ddde1e",
+      "case_id": "case_1a2808d4cd",
+      "actor_type": "system",
+      "action": "ACTION_EXECUTED:retry",
+      "evidence": {
+        "amount": 41984.48
+      },
+      "policy_result": null,
+      "timestamp": 1787737162.658762,
+      "outcome": "not_recovered"
+    },
+    {
+      "event_id": "fabfa648d59f",
+      "case_id": "case_1a2808d4cd",
+      "actor_type": "policy",
+      "action": "POLICY_CHECK:retry",
+      "evidence": {},
+      "policy_result": "APPROVAL_REQUIRED - amount \u20b941984 exceeds approval threshold",
+      "timestamp": 1787737162.6597602,
+      "outcome": null
+    },
+    {
+      "event_id": "456956f79005",
+      "case_id": "case_1a2808d4cd",
+      "actor_type": "human",
+      "action": "APPROVAL_GRANTED",
+      "evidence": {
+        "action": "retry"
+      },
+      "policy_result": null,
+      "timestamp": 1787737162.6597602,
+      "outcome": "approved"
+    },
+    {
+      "event_id": "f08eaf32616d",
+      "case_id": "case_1a2808d4cd",
+      "actor_type": "system",
+      "action": "ACTION_EXECUTED:retry",
+      "evidence": {
+        "amount": 41984.48
+      },
+      "policy_result": null,
+      "timestamp": 1787737162.6597602,
+      "outcome": "recovered"
+    },
+    {
+      "event_id": "b3958316aeeb",
+      "case_id": "case_1a2808d4cd",
+      "actor_type": "system",
+      "action": "CASE_CLOSED",
+      "evidence": {
+        "recovered_amount": 41984.48
+      },
+      "policy_result": null,
+      "timestamp": 1787737162.6597602,
+      "outcome": "RECOVERED"
+    }
+  ],
+  "ai_optimizer": [
+    {
+      "event_id": "464de026c417",
+      "case_id": "case_cfdb60f7a7",
+      "actor_type": "system",
+      "action": "DETECTED",
+      "evidence": {
+        "amount": 76377.78,
+        "cause": "insufficient_funds"
+      },
+      "policy_result": null,
+      "timestamp": 1787737484.705782,
+      "outcome": null
+    },
+    {
+      "event_id": "df3c37c852d8",
+      "case_id": "case_cfdb60f7a7",
+      "actor_type": "ai",
+      "action": "CANDIDATES_EVALUATED",
+      "evidence": {
+        "candidates": [
+          "P(recover)=0.15 on amount \u20b976378, net after cost \u20b95+discount \u20b90+friction \u20b92",
+          "P(recover)=0.23 on amount \u20b976378, net after cost \u20b920+discount \u20b9873+friction \u20b93",
+          "P(recover)=0.19 on amount \u20b976378, net after cost \u20b92+discount \u20b90+friction \u20b94",
+          "P(recover)=0.22 on amount \u20b976378, net after cost \u20b9150+discount \u20b9336+friction \u20b96",
+          "baseline: taking no action costs nothing and risks nothing"
+        ]
+      },
+      "policy_result": null,
+      "timestamp": 1787737484.877409,
+      "outcome": null
+    },
+    {
+      "event_id": "37f1b8e597fa",
+      "case_id": "case_cfdb60f7a7",
+      "actor_type": "policy",
+      "action": "POLICY_CHECK:payment_link",
+      "evidence": {},
+      "policy_result": "APPROVAL_REQUIRED - amount \u20b976378 exceeds approval threshold",
+      "timestamp": 1787737484.877409,
+      "outcome": null
+    },
+    {
+      "event_id": "d4ae17dc14b1",
+      "case_id": "case_cfdb60f7a7",
+      "actor_type": "human",
+      "action": "APPROVAL_GRANTED",
+      "evidence": {
+        "action": "payment_link"
+      },
+      "policy_result": null,
+      "timestamp": 1787737484.877409,
+      "outcome": "approved"
+    },
+    {
+      "event_id": "0cf663f39cc0",
+      "case_id": "case_cfdb60f7a7",
+      "actor_type": "system",
+      "action": "ACTION_EXECUTED:payment_link",
+      "evidence": {
+        "amount": 76377.78
+      },
+      "policy_result": null,
+      "timestamp": 1787737484.877409,
+      "outcome": "recovered"
+    },
+    {
+      "event_id": "62dc83c1d9d6",
+      "case_id": "case_cfdb60f7a7",
+      "actor_type": "system",
+      "action": "CASE_CLOSED",
+      "evidence": {
+        "recovered_amount": 76377.78
+      },
+      "policy_result": null,
+      "timestamp": 1787737484.877409,
+      "outcome": "RECOVERED"
+    }
+  ]
+}

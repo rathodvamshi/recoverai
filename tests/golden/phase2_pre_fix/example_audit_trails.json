@@ -1,0 +1,384 @@
+{
+  "baseline_retry": [
+    {
+      "event_id": "8c3f5a7212da",
+      "case_id": "case_90cb4ff738",
+      "actor_type": "system",
+      "action": "DETECTED",
+      "evidence": {
+        "amount": 40406.76,
+        "cause": "card_declined_temporary"
+      },
+      "policy_result": null,
+      "timestamp": 1787731428.0955436,
+      "outcome": null
+    },
+    {
+      "event_id": "d2ab08f94477",
+      "case_id": "case_90cb4ff738",
+      "actor_type": "policy",
+      "action": "POLICY_CHECK:retry",
+      "evidence": {},
+      "policy_result": "APPROVAL_REQUIRED - amount ₹40407 exceeds approval threshold",
+      "timestamp": 1787731428.0955436,
+      "outcome": null
+    },
+    {
+      "event_id": "e3e3bed90830",
+      "case_id": "case_90cb4ff738",
+      "actor_type": "human",
+      "action": "APPROVAL_GRANTED",
+      "evidence": {
+        "action": "retry"
+      },
+      "policy_result": null,
+      "timestamp": 1787731428.0955436,
+      "outcome": "approved"
+    },
+    {
+      "event_id": "d52212450e59",
+      "case_id": "case_90cb4ff738",
+      "actor_type": "system",
+      "action": "ACTION_EXECUTED:retry",
+      "evidence": {
+        "amount": 40406.76
+      },
+      "policy_result": null,
+      "timestamp": 1787731428.0955436,
+      "outcome": "not_recovered"
+    },
+    {
+      "event_id": "98c7caaa29be",
+      "case_id": "case_90cb4ff738",
+      "actor_type": "policy",
+      "action": "POLICY_CHECK:retry",
+      "evidence": {},
+      "policy_result": "APPROVAL_REQUIRED - amount ₹40407 exceeds approval threshold",
+      "timestamp": 1787731428.0955436,
+      "outcome": null
+    },
+    {
+      "event_id": "725ccd374ef8",
+      "case_id": "case_90cb4ff738",
+      "actor_type": "human",
+      "action": "APPROVAL_GRANTED",
+      "evidence": {
+        "action": "retry"
+      },
+      "policy_result": null,
+      "timestamp": 1787731428.0955436,
+      "outcome": "approved"
+    },
+    {
+      "event_id": "286cc71e4959",
+      "case_id": "case_90cb4ff738",
+      "actor_type": "system",
+      "action": "ACTION_EXECUTED:retry",
+      "evidence": {
+        "amount": 40406.76
+      },
+      "policy_result": null,
+      "timestamp": 1787731428.0955436,
+      "outcome": "recovered"
+    },
+    {
+      "event_id": "0634f805ab5c",
+      "case_id": "case_90cb4ff738",
+      "actor_type": "system",
+      "action": "CASE_CLOSED",
+      "evidence": {
+        "recovered_amount": 40406.76
+      },
+      "policy_result": null,
+      "timestamp": 1787731428.0955436,
+      "outcome": "RECOVERED"
+    }
+  ],
+  "baseline_payment_link": [
+    {
+      "event_id": "e53db0fd2e85",
+      "case_id": "case_a2d071fad8",
+      "actor_type": "system",
+      "action": "DETECTED",
+      "evidence": {
+        "amount": 121190.93,
+        "cause": "card_expired"
+      },
+      "policy_result": null,
+      "timestamp": 1787731428.7474766,
+      "outcome": null
+    },
+    {
+      "event_id": "e5cc208ffef6",
+      "case_id": "case_a2d071fad8",
+      "actor_type": "policy",
+      "action": "POLICY_CHECK:payment_link",
+      "evidence": {},
+      "policy_result": "APPROVAL_REQUIRED - high-risk failure reason requires human approval before automation",
+      "timestamp": 1787731428.7474766,
+      "outcome": null
+    },
+    {
+      "event_id": "e11d874a7434",
+      "case_id": "case_a2d071fad8",
+      "actor_type": "human",
+      "action": "APPROVAL_GRANTED",
+      "evidence": {
+        "action": "payment_link"
+      },
+      "policy_result": null,
+      "timestamp": 1787731428.7474766,
+      "outcome": "approved"
+    },
+    {
+      "event_id": "2d79c34bda69",
+      "case_id": "case_a2d071fad8",
+      "actor_type": "system",
+      "action": "ACTION_EXECUTED:payment_link",
+      "evidence": {
+        "amount": 121190.93
+      },
+      "policy_result": null,
+      "timestamp": 1787731428.7474766,
+      "outcome": "recovered"
+    },
+    {
+      "event_id": "4cf186b775ad",
+      "case_id": "case_a2d071fad8",
+      "actor_type": "system",
+      "action": "CASE_CLOSED",
+      "evidence": {
+        "recovered_amount": 121190.93
+      },
+      "policy_result": null,
+      "timestamp": 1787731428.7474766,
+      "outcome": "RECOVERED"
+    }
+  ],
+  "baseline_static": [
+    {
+      "event_id": "badf06169a22",
+      "case_id": "case_e784062575",
+      "actor_type": "system",
+      "action": "DETECTED",
+      "evidence": {
+        "amount": 146804.89,
+        "cause": "risk_block"
+      },
+      "policy_result": null,
+      "timestamp": 1787731429.1208625,
+      "outcome": null
+    },
+    {
+      "event_id": "4bd6ab7ff1a3",
+      "case_id": "case_e784062575",
+      "actor_type": "policy",
+      "action": "POLICY_CHECK:human_escalation",
+      "evidence": {},
+      "policy_result": "APPROVAL_REQUIRED - amount ₹146805 exceeds approval threshold",
+      "timestamp": 1787731429.1208625,
+      "outcome": null
+    },
+    {
+      "event_id": "a9fcdac04a46",
+      "case_id": "case_e784062575",
+      "actor_type": "human",
+      "action": "APPROVAL_GRANTED",
+      "evidence": {
+        "action": "human_escalation"
+      },
+      "policy_result": null,
+      "timestamp": 1787731429.1208625,
+      "outcome": "approved"
+    },
+    {
+      "event_id": "353ab7eea0b8",
+      "case_id": "case_e784062575",
+      "actor_type": "system",
+      "action": "ACTION_EXECUTED:human_escalation",
+      "evidence": {
+        "amount": 146804.89
+      },
+      "policy_result": null,
+      "timestamp": 1787731429.1208625,
+      "outcome": "not_recovered"
+    },
+    {
+      "event_id": "321694255244",
+      "case_id": "case_e784062575",
+      "actor_type": "policy",
+      "action": "POLICY_CHECK:human_escalation",
+      "evidence": {},
+      "policy_result": "APPROVAL_REQUIRED - amount ₹146805 exceeds approval threshold",
+      "timestamp": 1787731429.1208625,
+      "outcome": null
+    },
+    {
+      "event_id": "31968515e187",
+      "case_id": "case_e784062575",
+      "actor_type": "human",
+      "action": "APPROVAL_GRANTED",
+      "evidence": {
+        "action": "human_escalation"
+      },
+      "policy_result": null,
+      "timestamp": 1787731429.1208625,
+      "outcome": "approved"
+    },
+    {
+      "event_id": "db0a019f9e1f",
+      "case_id": "case_e784062575",
+      "actor_type": "system",
+      "action": "ACTION_EXECUTED:human_escalation",
+      "evidence": {
+        "amount": 146804.89
+      },
+      "policy_result": null,
+      "timestamp": 1787731429.1208625,
+      "outcome": "recovered"
+    },
+    {
+      "event_id": "c1e137687dac",
+      "case_id": "case_e784062575",
+      "actor_type": "system",
+      "action": "CASE_CLOSED",
+      "evidence": {
+        "recovered_amount": 146804.89
+      },
+      "policy_result": null,
+      "timestamp": 1787731429.1208625,
+      "outcome": "RECOVERED"
+    }
+  ],
+  "ai_optimizer": [
+    {
+      "event_id": "f75918d7a50a",
+      "case_id": "case_0fa44cb5b6",
+      "actor_type": "system",
+      "action": "DETECTED",
+      "evidence": {
+        "amount": 108300.88,
+        "cause": "insufficient_funds"
+      },
+      "policy_result": null,
+      "timestamp": 1787731489.1673198,
+      "outcome": null
+    },
+    {
+      "event_id": "16bb8ef9b9bf",
+      "case_id": "case_0fa44cb5b6",
+      "actor_type": "ai",
+      "action": "CANDIDATES_EVALUATED",
+      "evidence": {
+        "candidates": [
+          "P(recover)=0.22 on amount ₹108301, net after cost ₹5+discount ₹0+friction ₹2",
+          "P(recover)=0.32 on amount ₹108301, net after cost ₹20+discount ₹1713+friction ₹3",
+          "P(recover)=0.22 on amount ₹108301, net after cost ₹2+discount ₹0+friction ₹4",
+          "P(recover)=0.33 on amount ₹108301, net after cost ₹150+discount ₹707+friction ₹6",
+          "baseline: taking no action costs nothing and risks nothing"
+        ]
+      },
+      "policy_result": null,
+      "timestamp": 1787731489.206021,
+      "outcome": null
+    },
+    {
+      "event_id": "445e6a7c80a8",
+      "case_id": "case_0fa44cb5b6",
+      "actor_type": "policy",
+      "action": "POLICY_CHECK:human_escalation",
+      "evidence": {},
+      "policy_result": "APPROVAL_REQUIRED - amount ₹108301 exceeds approval threshold",
+      "timestamp": 1787731489.206021,
+      "outcome": null
+    },
+    {
+      "event_id": "dbaf49346360",
+      "case_id": "case_0fa44cb5b6",
+      "actor_type": "human",
+      "action": "APPROVAL_GRANTED",
+      "evidence": {
+        "action": "human_escalation"
+      },
+      "policy_result": null,
+      "timestamp": 1787731489.206021,
+      "outcome": "approved"
+    },
+    {
+      "event_id": "18c69d643b47",
+      "case_id": "case_0fa44cb5b6",
+      "actor_type": "system",
+      "action": "ACTION_EXECUTED:human_escalation",
+      "evidence": {
+        "amount": 108300.88
+      },
+      "policy_result": null,
+      "timestamp": 1787731489.206021,
+      "outcome": "not_recovered"
+    },
+    {
+      "event_id": "e5934795bdda",
+      "case_id": "case_0fa44cb5b6",
+      "actor_type": "ai",
+      "action": "CANDIDATES_EVALUATED",
+      "evidence": {
+        "candidates": [
+          "P(recover)=0.22 on amount ₹108301, net after cost ₹5+discount ₹0+friction ₹3",
+          "P(recover)=0.32 on amount ₹108301, net after cost ₹20+discount ₹1713+friction ₹4",
+          "P(recover)=0.22 on amount ₹108301, net after cost ₹2+discount ₹0+friction ₹6",
+          "P(recover)=0.33 on amount ₹108301, net after cost ₹150+discount ₹707+friction ₹9",
+          "baseline: taking no action costs nothing and risks nothing"
+        ]
+      },
+      "policy_result": null,
+      "timestamp": 1787731489.2486033,
+      "outcome": null
+    },
+    {
+      "event_id": "937e73f417d3",
+      "case_id": "case_0fa44cb5b6",
+      "actor_type": "policy",
+      "action": "POLICY_CHECK:human_escalation",
+      "evidence": {},
+      "policy_result": "APPROVAL_REQUIRED - amount ₹108301 exceeds approval threshold",
+      "timestamp": 1787731489.2496052,
+      "outcome": null
+    },
+    {
+      "event_id": "fff76c8d7746",
+      "case_id": "case_0fa44cb5b6",
+      "actor_type": "human",
+      "action": "APPROVAL_GRANTED",
+      "evidence": {
+        "action": "human_escalation"
+      },
+      "policy_result": null,
+      "timestamp": 1787731489.2496052,
+      "outcome": "approved"
+    },
+    {
+      "event_id": "0a8b9816d74c",
+      "case_id": "case_0fa44cb5b6",
+      "actor_type": "system",
+      "action": "ACTION_EXECUTED:human_escalation",
+      "evidence": {
+        "amount": 108300.88
+      },
+      "policy_result": null,
+      "timestamp": 1787731489.2496052,
+      "outcome": "recovered"
+    },
+    {
+      "event_id": "7677a73a45f8",
+      "case_id": "case_0fa44cb5b6",
+      "actor_type": "system",
+      "action": "CASE_CLOSED",
+      "evidence": {
+        "recovered_amount": 108300.88
+      },
+      "policy_result": null,
+      "timestamp": 1787731489.2496052,
+      "outcome": "RECOVERED"
+    }
+  ]
+}

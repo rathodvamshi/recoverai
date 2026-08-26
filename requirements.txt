@@ -1,0 +1,11 @@
+# Core - pinned to the exact environment that produced both golden baselines
+# (Python 3.10; see tests/golden/). Lower bounds live in pyproject.toml.
+numpy==1.26.4
+pandas==2.3.3
+scikit-learn==1.7.1
+joblib==1.5.1
+sqlalchemy==2.0.49
+
+# Dev
+pytest==8.4.2
+ruff==0.16.4
