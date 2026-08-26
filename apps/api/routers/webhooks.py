@@ -15,6 +15,8 @@ from recoverai.providers.razorpay.webhooks import SUPPORTED_EVENTS, normalize_ev
 
 router = APIRouter(prefix="/webhooks", tags=["webhooks"])
 
+SUCCESS_EVENTS = {"payment.captured", "order.paid", "payment_link.paid"}
+
 
 def _audit(session: Session, case_id: str, action: str, evidence: dict, outcome: str | None = None) -> None:
     event_id = f"provider_{hashlib.sha256(f'{case_id}:{action}:{json.dumps(evidence, sort_keys=True)}'.encode()).hexdigest()[:24]}"
@@ -69,6 +71,57 @@ async def razorpay_webhook(request: Request, session: Session = Depends(get_sess
         return Response(content=json.dumps({"status": "ignored", "event_id": event_id}), media_type="application/json")
 
     payment, case = find_matching_records(session, normalized)
+
+    if event_type in SUCCESS_EVENTS:
+        if payment is None and case is None:
+            event.processing_status = "UNMATCHED"
+            event.error = "no matching payment or order for success event"
+            event.processed_at = datetime.now(timezone.utc)
+            session.commit()
+            return Response(content=json.dumps({"status": "unmatched", "event_id": event_id}), media_type="application/json")
+
+        if payment is not None:
+            payment.provider = "razorpay"
+            payment.environment = Environment.RAZORPAY_TEST
+            payment.provider_payment_id = normalized.provider_payment_id or payment.provider_payment_id
+            payment.provider_order_id = normalized.provider_order_id or payment.provider_order_id
+            payment.provider_status = normalized.status or "captured"
+            payment.status = "captured"
+            payment.already_captured = True
+            payment.last_provider_event_id = event_id
+        already_recovered = case is not None and (case.status == CaseStatus.RECOVERED or (case.recovered_amount or 0) > 0)
+        if case is not None and not already_recovered and (normalized.amount is None or normalized.amount > 0):
+            case.recovered_amount = float(normalized.amount)
+            case.status = CaseStatus.RECOVERED
+            case.provider_payment_id = normalized.provider_payment_id or case.provider_payment_id
+            case.provider_order_id = normalized.provider_order_id or case.provider_order_id
+            case.provider_status = normalized.status or "captured"
+            case.provider = "razorpay"
+            case.last_provider_event_id = event_id
+            case.net_recovery = case.recovered_amount - (case.total_cost or 0) - (case.total_discount_cost or 0)
+            _audit(session, case.case_id, "RECONCILED_FROM_WEBHOOK", {
+                "provider_event_id": event_id,
+                "provider_payment_id": normalized.provider_payment_id,
+                "recovered_amount": case.recovered_amount,
+                "event_type": event_type,
+            }, outcome="reconciled")
+        else:
+            if case is not None:
+                _audit(session, case.case_id, "DUPLICATE_SUCCESS_IGNORED", {
+                    "provider_event_id": event_id,
+                    "recovered_amount": case.recovered_amount,
+                }, outcome="duplicate_ignored")
+        event.processing_status = "PROCESSED"
+        event.processed_at = datetime.now(timezone.utc)
+        session.commit()
+        return Response(content=json.dumps({
+            "status": "reconciled" if (case is not None and not already_recovered) else "duplicate",
+            "event_id": event_id,
+            "case_id": case.case_id if case else None,
+            "recovered_amount": case.recovered_amount if case is not None else 0,
+        }), media_type="application/json")
+
+    # Failure path
     if payment is None:
         event.processing_status = "UNMATCHED"
         event.error = "no matching payment or order"

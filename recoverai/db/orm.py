@@ -209,7 +209,6 @@ class ProviderEvent(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     provider: Mapped[str] = mapped_column(String(32), default="simulation", index=True)
-    # Kept nullable for databases created by the Phase 4-6 schema.
     event_id: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
     provider_event_id: Mapped[str] = mapped_column(String(128), unique=True, index=True)
     event_type: Mapped[str | None] = mapped_column(String(128), nullable=True)

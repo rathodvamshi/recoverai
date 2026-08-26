@@ -4,7 +4,12 @@ from typing import Any
 from recoverai.providers.base import NormalizedProviderEvent
 
 
-SUPPORTED_EVENTS = {"payment.failed"}
+SUPPORTED_EVENTS = {
+    "payment.failed",
+    "payment.captured",
+    "order.paid",
+    "payment_link.paid",
+}
 
 
 def normalize_event(event_id: str, event_type: str, payload: dict[str, Any]) -> NormalizedProviderEvent:

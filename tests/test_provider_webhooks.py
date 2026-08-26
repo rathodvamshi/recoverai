@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from apps.api.config import Settings
 from apps.api.main import create_app
-from recoverai.db.orm import Payment, RecoveryCase, ProviderEvent
+from recoverai.db.orm import CaseStatus, Payment, RecoveryCase, ProviderEvent
 from recoverai.db.session import get_engine, get_session_factory
 
 
@@ -74,3 +74,42 @@ def test_unmatched_payment_failed_is_recorded_without_case(tmp_path):
         response = client.post("/api/webhooks/razorpay", content=body, headers={"x-razorpay-signature": _signed(body, settings.razorpay_webhook_secret), "x-razorpay-event-id": "evt_unknown"})
         assert response.status_code == 200
         assert response.json()["status"] == "unmatched"
+
+def test_payment_captured_reconciles_case_once(tmp_path):
+    """Regression: payment.captured must recover exactly once; duplicate -> ignored."""
+    from recoverai.db.orm import RecoveryCase, CaseStatus, Payment
+    from tests.test_provider_webhooks import _client, get_engine, get_session_factory
+    app, settings = _client(tmp_path)
+    with TestClient(app) as client:
+        engine = get_engine(settings.database_url)
+        session = get_session_factory(engine)()
+        session.add(RecoveryCase(case_id="recon_1", payment_id="pay_1", customer_id="c1",
+            amount_at_risk=100.0, cause="failed", status=CaseStatus.DETECTED, provider="razorpay",
+            provider_payment_id="pay_1"))
+        session.add(Payment(payment_id="pay_1", customer_id="c1", amount=100.0, currency="INR",
+            method="card", status="failed", provider="razorpay", provider_payment_id="pay_1"))
+        session.commit()
+
+        # First captured webhook
+        body = json.dumps({"event": "payment.captured", "payload": {"payment": {"entity": {"id":"pay_1","amount":10000,"currency":"INR","status":"captured","notes":{"recoverai_case_id":"recon_1"}}}}})
+        sig = hmac.new(b"test-webhook-secret", body.encode(), hashlib.sha256).hexdigest()
+        resp = client.post("/api/webhooks/razorpay", content=body, headers={
+            "x-razorpay-signature": sig, "x-razorpay-event-id": "evt_cap_1"
+        })
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["status"] == "reconciled"
+
+        # Second captured webhook (duplicate)
+        resp2 = client.post("/api/webhooks/razorpay", content=body, headers={
+            "x-razorpay-signature": sig, "x-razorpay-event-id": "evt_cap_2"
+        })
+        assert resp2.status_code == 200
+        data2 = resp2.json()
+        assert data2["status"] == "duplicate"
+
+        # Verify exactly one audit/recovered
+        case = session.query(RecoveryCase).filter(RecoveryCase.case_id == "recon_1").first()
+        assert case.recovered_amount == 100.0
+        assert case.status == CaseStatus.RECOVERED
+        session.commit()
