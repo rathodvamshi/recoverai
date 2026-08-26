@@ -1,0 +1,18 @@
+{
+  "event": "payment.failed",
+  "payload": {
+    "payment": {
+      "entity": {
+        "id": "pay_test_001",
+        "order_id": "order_test_001",
+        "amount": 8300000,
+        "currency": "INR",
+        "status": "failed",
+        "error_description": "Payment failed",
+        "notes": {
+          "recoverai_case_id": "case_provider_001"
+        }
+      }
+    }
+  }
+}

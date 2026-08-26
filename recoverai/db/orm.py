@@ -96,6 +96,12 @@ class Payment(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     payment_id: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    provider: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
+    provider_payment_id: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
+    provider_order_id: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
+    provider_status: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    provider_created_at: Mapped[datetime | None] = mapped_column(UTCDateTime(), nullable=True)
+    last_provider_event_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
     customer_id: Mapped[str] = mapped_column(ForeignKey("customers.customer_id"), index=True)
     amount: Mapped[float] = mapped_column(Float)
     currency: Mapped[str] = mapped_column(String(8), default="INR")
@@ -119,6 +125,10 @@ class RecoveryCase(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     case_id: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    provider: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
+    provider_payment_id: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
+    provider_order_id: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
+    provider_case_reference: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
     payment_id: Mapped[str] = mapped_column(ForeignKey("payments.payment_id"), index=True)
     customer_id: Mapped[str] = mapped_column(ForeignKey("customers.customer_id"), index=True)
     amount_at_risk: Mapped[float] = mapped_column(Float)
@@ -137,6 +147,7 @@ class RecoveryCase(Base):
     exceptions: Mapped[list] = mapped_column(JSON, default=list)
     approvals_required: Mapped[int] = mapped_column(default=0)
     policy_violations: Mapped[bool] = mapped_column(Boolean, default=False)
+    decision: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
     features_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), server_default=func.now())
     updated_at: Mapped[datetime | None] = mapped_column(
@@ -197,10 +208,34 @@ class ProviderEvent(Base):
     __tablename__ = "provider_events"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    provider: Mapped[str] = mapped_column(String(32), default="simulation")
-    event_id: Mapped[str] = mapped_column(String(128), unique=True)
-    payload: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    provider: Mapped[str] = mapped_column(String(32), default="simulation", index=True)
+    # Kept nullable for databases created by the Phase 4-6 schema.
+    event_id: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
+    provider_event_id: Mapped[str] = mapped_column(String(128), unique=True, index=True)
+    event_type: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    payload_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    normalized_payload: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    signature_verified: Mapped[bool] = mapped_column(Boolean, default=False)
+    processing_status: Mapped[str] = mapped_column(String(32), default="RECEIVED")
     received_at: Mapped[datetime] = mapped_column(UTCDateTime(), server_default=func.now())
+    processed_at: Mapped[datetime | None] = mapped_column(UTCDateTime(), nullable=True)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class ProviderOperation(Base):
+    __tablename__ = "provider_operations"
+    operation_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    case_id: Mapped[str] = mapped_column(String(64), index=True)
+    operation: Mapped[str] = mapped_column(String(32))
+    status: Mapped[str] = mapped_column(String(32))
+    provider: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    provider_link_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    short_url: Mapped[str | None] = mapped_column(String(256), nullable=True)
+    environment: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    test_mode: Mapped[bool] = mapped_column(Boolean, default=False)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), server_default=func.now())
+    completed_at: Mapped[datetime | None] = mapped_column(UTCDateTime(), nullable=True)
 
 
 class SimulationSecret(Base):

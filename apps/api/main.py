@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from apps.api.config import Settings, get_settings
 from apps.api.deps import require_token
-from apps.api.routers import admin, cases, health, lab, policy, queue
+from apps.api.routers import admin, cases, health, lab, policy, queue, webhooks
 from recoverai.db.converter import persist_policy_defaults
 from recoverai.db.session import get_engine, get_session_factory, init_db
 from recoverai.services.recovery.model_store import load_model
@@ -20,6 +20,8 @@ from recoverai.services.recovery.model_store import load_model
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
+    if settings.provider == "razorpay" and settings.razorpay_mode != "test":
+        raise ValueError("Phase 7A supports Razorpay test mode only")
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -55,6 +57,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     token_deps = [Depends(require_token)] if settings.api_token else []
     # health stays open for monitoring; everything else is token-gated when configured
     app.include_router(health.router, prefix="/api")
+    app.include_router(webhooks.router, prefix="/api")
     for router in (queue.router, cases.router, policy.router, lab.router, admin.router):
         app.include_router(router, prefix="/api", dependencies=token_deps)
     return app

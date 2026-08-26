@@ -1,0 +1,1 @@
+"""External provider boundaries. Provider-specific code stays outside services."""

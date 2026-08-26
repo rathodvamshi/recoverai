@@ -30,3 +30,5 @@ def init_db(engine: Engine) -> None:
     from recoverai.db.orm import Base  # local import: keeps metadata import cheap
 
     Base.metadata.create_all(engine)
+    from recoverai.db.migrations import migrate
+    migrate(engine)
