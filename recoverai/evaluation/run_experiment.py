@@ -26,6 +26,7 @@ from recoverai.services.orchestrator.metrics import summarize
 from recoverai.services.policy.compliance import annotate_result
 from recoverai.services.policy.policy_engine import Policy
 from recoverai.services.recovery.probability_model import RecoveryProbabilityModel
+from recoverai.services.recovery.training import split_dataset
 from recoverai.services.simulation.dataset_generator import generate_dataset
 
 DATASET_VERSION = "synthetic-v1"
@@ -38,11 +39,7 @@ def main(n_cases: int = N_CASES, seed: int = SEED):
     df = generate_dataset(n_cases, seed=seed)
 
     # split: 60% train, 20% val, 20% held-out test
-    df = df.sample(frac=1, random_state=seed).reset_index(drop=True)
-    n = len(df)
-    train_df = df.iloc[: int(n * 0.6)]
-    val_df = df.iloc[int(n * 0.6): int(n * 0.8)]
-    held_out_df = df.iloc[int(n * 0.8):].reset_index(drop=True)
+    train_df, val_df, held_out_df = split_dataset(df, seed)
 
     model = RecoveryProbabilityModel()
     model_metrics = model.train(train_df, val_df, seed=seed)

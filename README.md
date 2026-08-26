@@ -116,12 +116,26 @@ aggressive chasing).
 
 ## Repository structure
 
-Follows PRD section 29's suggested layout. The per-case decision loop now lives
-in `recoverai/services/orchestrator/` (engine + executor abstraction), shared by
-the experiment harness and future API callers. `tests/` holds the unit suite and
-a golden baseline of the lab's aggregates (`tests/golden/`); run `pytest -q` for
-fast checks, or `RECOVERAI_SLOW=1 pytest -q` to also re-run the full 10k-case
-parity verification against that baseline.
+Follows PRD section 29's suggested layout. The per-case decision loop lives in
+`recoverai/services/orchestrator/` (engine + executor abstraction), shared by
+the experiment harness and future API callers. `tests/` holds the unit suite
+and a golden baseline of the lab's aggregates (`tests/golden/`); run `pytest -q`
+for fast checks, or `RECOVERAI_SLOW=1 pytest -q` to also re-run the full
+10k-case parity verification against that baseline.
+
+### Persistence & artifacts
+
+- `recoverai/db/` — SQLAlchemy 2.0 schema (`orm.py`), session factory honoring
+  `DATABASE_URL` (`session.py`, default `sqlite:///./recoverai.db`), and a
+  converter layer (`converter.py`) whose serialized case dicts contain exactly
+  the observable pipeline keys — hidden `true_affinity` lives ONLY in the
+  `simulation_secrets` table and is never serialized.
+- `python -m scripts.seed_db --n 200` creates tables, seeds the singleton
+  policies row from `Policy()` defaults, and loads synthetic cases.
+- `python -m scripts.train_model` trains once on the same 60/20/20 protocol as
+  the lab (`services/recovery/training.py`) and writes committed artifacts to
+  `models/artifacts/` (`model.joblib` + provenance JSON). A missing artifact
+  degrades gracefully via `services/recovery/model_store.load_model()`.
 
 ## Next build steps (see PRD section 40, "Build Order")
 
@@ -131,8 +145,8 @@ parity verification against that baseline.
    signature validation, payment-state fetch, Payment Link creation —
    for a **small number** of real end-to-end demo cases (test-mode Payment
    Links are capped at 30/business, so batch scale stays in simulation).
-3. Postgres persistence for `RecoveryCase` / `AuditEvent` (currently
-   in-memory per run).
+3. ~~Postgres persistence~~ **done at SQLite level** — full schema, converter,
+   seeder; moving to Postgres is a `DATABASE_URL` change.
 4. React dashboard (Recovery Queue, Case Detail, Recovery Lab, Policy
    Center) reading from the API above.
 5. LLM tool-calling layer for explanation/orchestration on top of the

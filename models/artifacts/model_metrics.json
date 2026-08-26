@@ -1,0 +1,24 @@
+{
+  "dataset_version": "synthetic-v1",
+  "n_cases": 10000,
+  "seed": 42,
+  "feature_cols": [
+    "tenure_days",
+    "prior_success_rate",
+    "prior_failure_rate",
+    "lifetime_value",
+    "amount",
+    "retry_count",
+    "recent_contact_count",
+    "recent_complaints"
+  ],
+  "sklearn_version": "1.7.1",
+  "metrics": {
+    "roc_auc": 0.7258300844704353,
+    "pr_auc": 0.3433032292230046,
+    "brier": 0.13956470226018705,
+    "val_positive_rate": 0.19,
+    "n_train": 6000,
+    "n_val": 2000
+  }
+}
