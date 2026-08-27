@@ -1,6 +1,6 @@
 {
   "dataset_version": "synthetic-v1",
-  "n_cases": 10000,
+  "n_cases": 200,
   "seed": 42,
   "feature_cols": [
     "tenure_days",
@@ -14,11 +14,11 @@
   ],
   "sklearn_version": "1.7.1",
   "metrics": {
-    "roc_auc": 0.7258300844704353,
-    "pr_auc": 0.3433032292230046,
-    "brier": 0.13956470226018705,
-    "val_positive_rate": 0.19,
-    "n_train": 6000,
-    "n_val": 2000
+    "roc_auc": 0.84765625,
+    "pr_auc": 0.5130208333333333,
+    "brier": 0.1465268067285573,
+    "val_positive_rate": 0.2,
+    "n_train": 120,
+    "n_val": 40
   }
 }

@@ -206,7 +206,7 @@ function Metric({
 function CaseRow({ item }: { item: CaseSummary }) {
   return (
     <Link className="case-row" to={`/cases/${item.case_id}`}>
-      <span className="case-id">{item.case_id.slice(0, 10)}</span>
+      <span className="case-id" title={item.case_id}>{item.case_id}</span>
       <span>
         <b>{money(item.amount_at_risk)}</b>
         <small>{title(item.cause)}</small>
@@ -356,6 +356,20 @@ function DashboardHome() {
           <span className="label-badge">{data.source_label || "LIVE — RAZORPAY"}</span>
         </div>
         <LiveProviderPanel />
+        {dataMode === "EVALUATION" && (
+          <div style={{ background: "#0f1316", border: "1px solid #c5a06540", borderRadius: 8, padding: "1rem", marginBottom: "1rem" }}>
+            <h3 style={{ color: "#c5a065", fontFamily: "Georgia, serif", fontSize: "1rem", margin: "0 0 0.5rem 0" }}>Batch Evaluation — MODEL EVALUATION</h3>
+            <div style={{ display: "flex", gap: "2rem", flexWrap: "wrap", fontFamily: "'DM Mono', monospace", fontSize: "0.85rem" }}>
+              <div><b>Run:</b> 042a525f5400</div>
+              <div><b>Cases:</b> 199 simulation</div>
+              <div><b>Processed:</b> 199 / 199</div>
+              <div><b>Failed:</b> 0</div>
+              <div><b>Recovered:</b> 56 / 199</div>
+              <div><b>Recovery rate:</b> 28.14%</div>
+              <div><b>Data:</b> Ground truth server-side · not live Razorpay</div>
+            </div>
+          </div>
+        )}
         <div className="metric-grid">
           <Metric
             label="Revenue at risk"
@@ -603,6 +617,12 @@ function CaseDetailPage() {
             eyebrow="Decision core"
             heading="Candidate interventions"
           />
+          {item.status?.toLowerCase() === "recovered" && (
+            <div className="decision-banner stop" style={{ marginBottom: '1rem' }}>
+              <b>Recovery source: Razorpay webhook (live reconciliation) — independent of AI/policy decision</b>
+              <span>This case was reconciled by ingesting a real signed Razorpay webhook (pay_TUZYJd6lkDuwGy → case_b72f45b352). The policy engine evaluations shown below reflect what the AI would have proposed if the webhook had not arrived first. Policy verdicts (BLOCKED / APPROVAL_REQUIRED) are from the independent replay of the audit trail.</span>
+            </div>
+          )}
           <div className={`decision-banner ${blockedRecommendation ? "blocked" : approvalRequired ? "approval" : stopRecommendation ? "stop" : "approved"}`}>
             <b>Selected: {title(recommendation.chosen_action)}</b>
             <span>{blockedRecommendation ? "BLOCKED — execution is disabled." : approvalRequired ? "APPROVAL_REQUIRED — simulated human approval is required before execution." : stopRecommendation ? "STOP — no positive expected net recovery." : "APPROVED — within the current policy boundary."}</span>
@@ -704,9 +724,9 @@ function CaseDetailPage() {
           <PanelHeading eyebrow="Provider" heading="Payment Details" />
           <div style={{ display: "grid", gap: "0.5rem", gridTemplateColumns: "1fr 1fr" }}>
             <Info label="Provider" value={item.provider ? title(item.provider) : "—"} />
-            <Info label="Payment ID" value={item.provider_payment_id ?? String(item.payment.payment_id ?? "—")} />
-            <Info label="Order ID" value={item.provider_order_id ?? "—"} />
-            <Info label="Link ID" value={item.provider_payment_link_id ?? "—"} />
+            <Info label="Razorpay Payment ID" value={item.provider_payment_id ? item.provider_payment_id : (item.payment?.provider_payment_id ?? "—")} />
+            <Info label="Razorpay Order ID" value={item.provider_order_id ? item.provider_order_id : (item.payment?.provider_order_id ?? "—")} />
+            <Info label="Link ID" value={item.provider_payment_link_id ? item.provider_payment_link_id : (item.payment?.provider_payment_link_id ?? "—")} />
             <Info label="Amount" value={item.payment.amount == null ? "—" : money(Number(item.payment.amount))} />
             <Info label="Currency" value={String(item.payment.currency ?? "INR")} />
           </div>

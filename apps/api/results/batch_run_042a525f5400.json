@@ -1,0 +1,1608 @@
+{
+  "run_id": "042a525f5400",
+  "total_cases": 200,
+  "processed": 200,
+  "failed": 0,
+  "results": [
+    {
+      "case_id": "case_b72f45b352",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_3f0d307d2f",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_1e764c93aa",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_f4d21690a0",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_9a933ee857",
+      "status": "RECOVERED",
+      "recovered_amount": 2573.67,
+      "net_recovery": 2561.67,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_96226df8d4",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_2bab20e604",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_dd682f78c6",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_917d1febcb",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_ae7893a428",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_10e42ec076",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_104f65293b",
+      "status": "BLOCKED",
+      "recovered_amount": 0.0,
+      "net_recovery": -4.0,
+      "attempts": 2,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_a8b8192a98",
+      "status": "RECOVERED",
+      "recovered_amount": 670.44,
+      "net_recovery": 660.44,
+      "attempts": 2,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_2f4a9cd9a4",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_b9368c5299",
+      "status": "RECOVERED",
+      "recovered_amount": 1332.01,
+      "net_recovery": 1327.01,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_c90fde5f5d",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_87d098f08e",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_6f7f7eb4d0",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_0586f7fb40",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_aefa414bdf",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_fa187abc8b",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_d835eb02d2",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_dc457512c7",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_d101eda2a2",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_5f7a25478b",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_727befe3a3",
+      "status": "RECOVERED",
+      "recovered_amount": 504.08,
+      "net_recovery": 499.08,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_0cd100982c",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_b8e815d942",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_ece88e0b00",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_0808beb92c",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_fc7528cbb4",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_cf3ca1b456",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_1b8f568251",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_e27cd57290",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_6c635d9206",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_784670b20e",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_e0cd0b960d",
+      "status": "RECOVERED",
+      "recovered_amount": 2067.11,
+      "net_recovery": 2055.11,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_75d195f8d2",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_d91d6ecb7b",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_ca236f9ef9",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_276493bcda",
+      "status": "RECOVERED",
+      "recovered_amount": 534.12,
+      "net_recovery": 529.12,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_dd6b9ba8f0",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_063e62ca3a",
+      "status": "RECOVERED",
+      "recovered_amount": 424.92,
+      "net_recovery": 419.92,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_ebe4429849",
+      "status": "RECOVERED",
+      "recovered_amount": 416.03,
+      "net_recovery": 414.03,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_b16611ac37",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_cf9eb4eb9e",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -7.2,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_90fce4a716",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_d86b342cda",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_e80e91a26d",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_2947ae0c0f",
+      "status": "RECOVERED",
+      "recovered_amount": 2524.49,
+      "net_recovery": 2522.49,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_86444cb3c2",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_684f6f8ab7",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_ad585fcfd9",
+      "status": "RECOVERED",
+      "recovered_amount": 2365.58,
+      "net_recovery": 2363.58,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_4a75361821",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_11051b4c92",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_1d60af4a57",
+      "status": "RECOVERED",
+      "recovered_amount": 538.17,
+      "net_recovery": 529.17,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_5a99700d54",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_24bfc91a1e",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_07fd13dd82",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_3131a00853",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_f5f7c633ab",
+      "status": "BLOCKED",
+      "recovered_amount": 0.0,
+      "net_recovery": -4.0,
+      "attempts": 2,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_95951f1c1c",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_884ab171f2",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_ebc6966f5f",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_ebfadab3bb",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_06933501b1",
+      "status": "RECOVERED",
+      "recovered_amount": 1579.4,
+      "net_recovery": 1570.4,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_edec45440e",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_69aa514b4e",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_aa9bc8cf03",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_8645301a0e",
+      "status": "RECOVERED",
+      "recovered_amount": 2385.75,
+      "net_recovery": 2375.75,
+      "attempts": 2,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_a81ed29816",
+      "status": "RECOVERED",
+      "recovered_amount": 419.3,
+      "net_recovery": 414.3,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_037d31652f",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_1c057eb25b",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_90f62486eb",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_19332812e4",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_3e0b682275",
+      "status": "RECOVERED",
+      "recovered_amount": 19058.98,
+      "net_recovery": 19046.98,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_6fd07e56dc",
+      "status": "RECOVERED",
+      "recovered_amount": 5941.02,
+      "net_recovery": 5936.02,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_fdf0f89f0f",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_e6748239ed",
+      "status": "RECOVERED",
+      "recovered_amount": 871.95,
+      "net_recovery": 861.95,
+      "attempts": 2,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_586615fba6",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_c8ed909681",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_42a21accfe",
+      "status": "RECOVERED",
+      "recovered_amount": 383.88,
+      "net_recovery": 376.88,
+      "attempts": 2,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_f39893bd7f",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_366eb5b24e",
+      "status": "RECOVERED",
+      "recovered_amount": 11805.49,
+      "net_recovery": 11793.49,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_88404736c7",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_79758f4706",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_1c99e2e994",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_9d88de552f",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_08e5daa6a4",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_41d8139899",
+      "status": "RECOVERED",
+      "recovered_amount": 1941.09,
+      "net_recovery": 1939.09,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_fcabe521e1",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_aa2a41ccb0",
+      "status": "RECOVERED",
+      "recovered_amount": 1635.81,
+      "net_recovery": 1630.81,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_1495255c59",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_052ee331ec",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_e1d9d0b336",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_922cf3ba3b",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_f0584904cf",
+      "status": "RECOVERED",
+      "recovered_amount": 1516.0,
+      "net_recovery": 1514.0,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_8f27cbcdc0",
+      "status": "RECOVERED",
+      "recovered_amount": 554.45,
+      "net_recovery": 552.45,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_10d7069ec5",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -7.2,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_ec53a85b98",
+      "status": "RECOVERED",
+      "recovered_amount": 5535.03,
+      "net_recovery": 5530.03,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_f2f00676c9",
+      "status": "RECOVERED",
+      "recovered_amount": 1344.88,
+      "net_recovery": 1342.88,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_e61c6f40c0",
+      "status": "RECOVERED",
+      "recovered_amount": 550.47,
+      "net_recovery": 540.47,
+      "attempts": 2,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_d76c5459e0",
+      "status": "RECOVERED",
+      "recovered_amount": 7428.81,
+      "net_recovery": 7418.81,
+      "attempts": 2,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_6396feddd0",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_5f44f70c5a",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_ff83f28694",
+      "status": "RECOVERED",
+      "recovered_amount": 3799.0,
+      "net_recovery": 3794.0,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_cfd1c6e257",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_28b67d548d",
+      "status": "RECOVERED",
+      "recovered_amount": 1784.55,
+      "net_recovery": 1779.55,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_d4bae28861",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_a3dc5179b0",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_b6c4cc6808",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_d4793169a3",
+      "status": "RECOVERED",
+      "recovered_amount": 480.24,
+      "net_recovery": 471.24,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_20ab62674d",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_bdeb3e17cb",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_623a28c81e",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_3cc6b8cbc3",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_6680318434",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_b0edc83072",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_ea364b5bbd",
+      "status": "RECOVERED",
+      "recovered_amount": 7038.64,
+      "net_recovery": 7036.64,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_855e67c7ac",
+      "status": "BLOCKED",
+      "recovered_amount": 0.0,
+      "net_recovery": -4.0,
+      "attempts": 2,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_8b9758fc4d",
+      "status": "RECOVERED",
+      "recovered_amount": 1059.3,
+      "net_recovery": 1057.3,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_c8232cea4a",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -4.5,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_8c6a175705",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_38061704d5",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_9f1442fdc2",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_8d9025269a",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_b78fb75206",
+      "status": "RECOVERED",
+      "recovered_amount": 3447.92,
+      "net_recovery": 3437.92,
+      "attempts": 2,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_e49c7d3b8e",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_cf73d69954",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_a8e3db10c1",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_bac93f9b9a",
+      "status": "RECOVERED",
+      "recovered_amount": 1282.69,
+      "net_recovery": 1277.69,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_ef163a071d",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_7a30227621",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_96664570e9",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_28f6534822",
+      "status": "RECOVERED",
+      "recovered_amount": 479.49,
+      "net_recovery": 477.49,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_fc14268b69",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_e47f0f7d3f",
+      "status": "RECOVERED",
+      "recovered_amount": 1087.11,
+      "net_recovery": 1078.11,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_cb5ca0a03b",
+      "status": "RECOVERED",
+      "recovered_amount": 819.78,
+      "net_recovery": 809.78,
+      "attempts": 2,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_14900a1472",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_ec3b6a1ed8",
+      "status": "RECOVERED",
+      "recovered_amount": 729.4,
+      "net_recovery": 727.4,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_c0f85b2156",
+      "status": "RECOVERED",
+      "recovered_amount": 2204.56,
+      "net_recovery": 2199.56,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_db53317fde",
+      "status": "BLOCKED",
+      "recovered_amount": 0.0,
+      "net_recovery": -4.0,
+      "attempts": 2,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_d35557ca4e",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_8f186e7063",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_f5daa6b8f1",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_3ebab5e0a0",
+      "status": "RECOVERED",
+      "recovered_amount": 4538.57,
+      "net_recovery": 4533.07,
+      "attempts": 2,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_f123e14373",
+      "status": "RECOVERED",
+      "recovered_amount": 805.22,
+      "net_recovery": 800.22,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_b2dba544ac",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -7.2,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_6cc49078dd",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_239dd75ffd",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_8df94eb46e",
+      "status": "RECOVERED",
+      "recovered_amount": 364.61,
+      "net_recovery": 352.61,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_001d9c4b34",
+      "status": "RECOVERED",
+      "recovered_amount": 2443.36,
+      "net_recovery": 2438.36,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_7b0fc5cb3d",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -7.2,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_291917e3c9",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_f17d7b77cf",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_44ec8c6aa3",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -5.7,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_cda97afcb6",
+      "status": "RECOVERED",
+      "recovered_amount": 32644.22,
+      "net_recovery": 32632.22,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_35b2edccc7",
+      "status": "RECOVERED",
+      "recovered_amount": 3452.96,
+      "net_recovery": 3445.96,
+      "attempts": 2,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_22ffabb8b0",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_f837fdaa35",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_ab3d17e436",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_48c06871f0",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_4fb8e44469",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_ee9be661e0",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_7b385d9147",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_efefed4f18",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_e035fa152f",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_1d04d70edd",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_4558d790d0",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_d1bf96906b",
+      "status": "RECOVERED",
+      "recovered_amount": 12022.97,
+      "net_recovery": 12017.97,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_f6204c0b0c",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_9c1ad421ac",
+      "status": "RECOVERED",
+      "recovered_amount": 2632.09,
+      "net_recovery": 2627.09,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_6856fba487",
+      "status": "RECOVERED",
+      "recovered_amount": 1636.12,
+      "net_recovery": 1626.12,
+      "attempts": 2,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_991c200774",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_d161133fc7",
+      "status": "RECOVERED",
+      "recovered_amount": 1282.44,
+      "net_recovery": 1270.44,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_1a9609f9da",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_4b6ada2470",
+      "status": "RECOVERED",
+      "recovered_amount": 305.84,
+      "net_recovery": 303.84,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_6e03059a58",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_a249bc50fc",
+      "status": "RECOVERED",
+      "recovered_amount": 2871.36,
+      "net_recovery": 2866.36,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_ef37ab8aba",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_6c17a02e51",
+      "status": "RECOVERED",
+      "recovered_amount": 720.24,
+      "net_recovery": 718.24,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_e7f8e3e468",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_bc97522378",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -9.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_d3a829b734",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_439c82aa9c",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_c6fe48b27c",
+      "status": "RECOVERED",
+      "recovered_amount": 5526.83,
+      "net_recovery": 5521.83,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_3011cfbe87",
+      "status": "BLOCKED",
+      "recovered_amount": 0.0,
+      "net_recovery": -4.0,
+      "attempts": 2,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_eea82e4559",
+      "status": "RECOVERED",
+      "recovered_amount": 2197.57,
+      "net_recovery": 2192.57,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_dfbfe22534",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_50fc3c3ddb",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_deed9e9ce6",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_4f65cc9c6f",
+      "status": "RECOVERED",
+      "recovered_amount": 86.68,
+      "net_recovery": 84.68,
+      "attempts": 1,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_f2a3b7aac8",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_809d38e00e",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_f91292f7a8",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_e0b80748ca",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_d6be5bdc3e",
+      "status": "RECOVERED",
+      "recovered_amount": 5495.59,
+      "net_recovery": 5488.59,
+      "attempts": 2,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_e98152b7e7",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_575b7ef3da",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": 0.0,
+      "attempts": 0,
+      "run_id": "042a525f5400"
+    },
+    {
+      "case_id": "case_5494713912",
+      "status": "STOPPED",
+      "recovered_amount": 0.0,
+      "net_recovery": -12.0,
+      "attempts": 3,
+      "run_id": "042a525f5400"
+    }
+  ]
+}
