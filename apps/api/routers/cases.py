@@ -22,6 +22,7 @@ from apps.api.schemas import (
     RecommendationRequest,
     RecommendationsResponse,
 )
+from apps.api.data_mode import EVAL_LABEL, EVALUATION, LIVE_LABEL, environment_for
 from recoverai.db.converter import orm_case_to_pipeline_dict
 from recoverai.db.orm import AuditEvent, CaseStatus, Customer, Payment, ProviderEvent, ProviderOperation, RecoveryCase
 from recoverai.services.orchestrator.engine import PolicyCandidate
@@ -49,6 +50,8 @@ def _summary(case: RecoveryCase, payment: Payment) -> CaseSummary:
         provider_order_id=case.provider_order_id,
         provider_case_reference=case.provider_case_reference,
         provider_payment_link_id=None,
+        updated_at=case.updated_at,
+        decision=case.decision,
     )
 
 
@@ -68,10 +71,12 @@ def list_cases(
     min_amount: float | None = Query(default=None, ge=0),
     limit: int = Query(default=50, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
+    data_mode: str = Query(default="LIVE", pattern="^(LIVE|EVALUATION)$"),
 ) -> CasesResponse:
     rows = (
         session.query(RecoveryCase, Payment)
         .join(Payment, RecoveryCase.payment_id == Payment.payment_id)
+        .filter(Payment.environment == environment_for(data_mode))
     )
     if status:
         try:
@@ -84,7 +89,8 @@ def list_cases(
     total = rows.count()
     ordered = rows.order_by(RecoveryCase.amount_at_risk.desc(), RecoveryCase.case_id)
     items = [_summary(case, payment) for case, payment in ordered.offset(offset).limit(limit)]
-    return CasesResponse(items=items, total=total)
+    source_label = EVAL_LABEL if data_mode == EVALUATION else LIVE_LABEL
+    return CasesResponse(items=items, total=total, data_mode=data_mode, source_label=source_label)
 
 
 @router.get("/{case_id}", response_model=CaseDetail)
@@ -186,23 +192,25 @@ def get_provider_events_for_case(
     if case is None:
         raise HTTPException(status_code=404, detail=f"case '{case_id}' not found")
     provider_payment_id = case.provider_payment_id
+    provider_order_id = case.provider_order_id
     events = session.query(ProviderEvent).filter(
         ProviderEvent.provider == "razorpay",
     ).order_by(ProviderEvent.received_at.desc()).all()
     items = []
     for e in events:
         norm = e.normalized_payload or {}
-        if isinstance(norm, dict):
-            event_payment_id = norm.get("provider_payment_id")
-        else:
-            event_payment_id = None
-        if provider_payment_id is not None:
-            if event_payment_id != provider_payment_id:
-                continue
-        else:
-            if event_payment_id is not None and not event_payment_id.startswith("pay_"):
-                continue
-        amount_val = norm.get("amount") if isinstance(norm, dict) else None
+        if not isinstance(norm, dict):
+            continue
+        event_payment_id = norm.get("provider_payment_id")
+        event_order_id = norm.get("provider_order_id")
+        matched = False
+        if provider_payment_id and event_payment_id == provider_payment_id:
+            matched = True
+        if provider_order_id and event_order_id == provider_order_id:
+            matched = True
+        if not matched:
+            continue
+        amount_val = norm.get("amount")
         try:
             amount_float = float(amount_val) if amount_val is not None else None
         except (TypeError, ValueError):

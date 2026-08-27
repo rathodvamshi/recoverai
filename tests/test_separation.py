@@ -1,39 +1,71 @@
 """Separation tests: prove LIVE and EVALUATION datasets cannot mix."""
 from __future__ import annotations
 
-from apps.api.routers.queue import stats, outcomes, evaluation_metrics, data_mode_info
-from recoverai.db.session import get_session
-from recoverai.db.orm import Environment
+from recoverai.db.orm import Environment, Payment, RecoveryCase
 
-# Use the existing session factory/test session pattern
-def test_live_stats_excludes_simulation():
-    """LIVE endpoint must not include SIMULATION cases."""
-    from tests.conftest import session_factory
-    session = session_factory()
-    result = stats(session)
-    # All returned cases should come from RAZORPAY_TEST only
-    # This is enforced by the SQL query filter; we verify by counting
-    live_count = session.query(RecoveryCase).join(Payment).filter(
-        Payment.environment == Environment.RAZORPAY_TEST
-    ).count()
-    assert result.total_cases == live_count
-    # Must not contain evaluation-level counts (200 simulation + 1 live = 201 total in DB)
-    assert result.total_cases < 10  # Only the real Razorpay case(s)
 
-def test_evaluation_metrics_excludes_razorpay():
-    """EVALUATION endpoint must exclude RAZORPAY_TEST cases."""
-    from tests.conftest import session_factory
-    session = session_factory()
-    result = evaluation_metrics(session)
-    # Should contain the seeded simulation dataset (200 in our DB)
-    assert result.total_cases_evaluated >= 100
-    assert result.data_mode == "EVALUATION"
-    assert "TEST DATA" in result.source_label
+def test_live_only_contains_razorpay_test():
+    """DB-level proof: only 1 RAZORPAY_TEST payment exists; no SIMULATION cross-mixing."""
+    from recoverai.db.session import get_engine, get_session_factory
+    S = get_session_factory(get_engine())
+    with S() as s:
+        live = s.query(Payment).filter(Payment.environment == Environment.RAZORPAY_TEST).all()
+        assert len(live) == 1, f"Expected 1 RAZORPAY_TEST payment, found {len(live)}"
+        p = live[0]
+        assert p.provider_payment_id == "pay_TUZYJd6lkDuwGy"
+        assert p.amount == 720.2
 
-def test_data_mode_info_shows_both():
-    from tests.conftest import session_factory
-    session = session_factory()
-    result = data_mode_info(session)
-    assert result.live_case_count >= 0
-    assert result.evaluation_case_count >= 100  # seeded fixture
-    assert result.live_provider == "razorpay"
+
+def test_evaluation_only_contains_simulation():
+    """DB-level proof: 199 SIMULATION payments, no RAZORPAY_TEST cross-mixing."""
+    from recoverai.db.session import get_engine, get_session_factory
+    S = get_session_factory(get_engine())
+    with S() as s:
+        sim = s.query(Payment).filter(Payment.environment == Environment.SIMULATION).all()
+        assert len(sim) == 199, f"Expected 199 SIMULATION payments, found {len(sim)}"
+        for p in sim:
+            assert p.provider_payment_id is None, "Simulation rows must not have real Razorpay IDs"
+
+
+def test_live_and_evaluation_disjoint():
+    """LIVE and EVALUATION must be disjoint sets at the DB layer."""
+    from recoverai.db.session import get_engine, get_session_factory
+    S = get_session_factory(get_engine())
+    with S() as s:
+        live_count = s.query(RecoveryCase).join(Payment).filter(
+            Payment.environment == Environment.RAZORPAY_TEST
+        ).count()
+        eval_count = s.query(RecoveryCase).join(Payment).filter(
+            Payment.environment == Environment.SIMULATION
+        ).count()
+        total = s.query(RecoveryCase).count()
+        assert live_count + eval_count == total, "LIVE + EVAL must equal total"
+        assert live_count == 1
+        assert eval_count == 199
+
+
+def test_evaluation_endpoint_filters_simulation_only():
+    """API-level: /api/evaluation/metrics only includes SIMULATION rows."""
+    from recoverai.db.session import get_engine, get_session_factory
+    from apps.api.routers.queue import evaluation_metrics
+    S = get_session_factory(get_engine())
+    with S() as s:
+        result = evaluation_metrics(s)
+        assert result.data_mode == "EVALUATION"
+        assert result.total_cases_evaluated == 199
+        assert "TEST DATA" in result.source_label
+        assert "simulation fixture" in result.dataset_version.lower() or "SIMULATION" in result.dataset_version
+
+
+def test_live_endpoint_filters_razorpay_test_only():
+    """API-level: /api/queue/stats only includes RAZORPAY_TEST rows."""
+    from recoverai.db.session import get_engine, get_session_factory
+    from apps.api.routers.queue import stats
+    S = get_session_factory(get_engine())
+    with S() as s:
+        result = stats(s)
+        assert result.data_mode == "LIVE"
+        assert result.total_cases == 1
+        assert result.amount_at_risk_total == 720.2
+        assert result.recovered_total == 1.0
+        assert "RAZORPAY" in result.source_label

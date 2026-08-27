@@ -11,8 +11,12 @@ evaluation totals. Ground-truth affinity stays on the server.
 """
 from __future__ import annotations
 
+from datetime import datetime
+from typing import Any
+
 from fastapi import APIRouter, Depends
-from sqlalchemy import case, func
+from pydantic import BaseModel
+from sqlalchemy import case, desc, func
 from sqlalchemy.orm import Session
 
 from apps.api.data_mode import EVAL_LABEL, EVALUATION, LIVE, LIVE_LABEL
@@ -26,7 +30,7 @@ from apps.api.schemas import (
     QueueStats,
     ReasonCount,
 )
-from recoverai.db.orm import Environment, Payment, RecoveryCase, SimulationSecret
+from recoverai.db.orm import Environment, Payment, ProviderEvent, RecoveryCase, SimulationSecret
 
 EVALUATION_DATASET_LABEL = "simulation fixture (environment=SIMULATION)"
 AFFINITY_THRESHOLD = 0.1
@@ -324,6 +328,127 @@ router = APIRouter(prefix="/queue", tags=["queue"])
 router.get("/stats", response_model=QueueStats)(stats)
 router.get("/outcomes", response_model=QueueOutcomesResponse)(outcomes)
 router.get("/data-mode", response_model=DataModeInfo)(data_mode_info)
+
+
+class ProviderPaymentItem(BaseModel):
+    payment_id: str
+    provider_payment_id: str | None
+    provider_order_id: str | None
+    amount: float
+    currency: str = "INR"
+    status: str
+    failure_reason: str | None
+    failure_severity: str | None
+    environment: str
+    provider: str | None
+    retry_count: int
+    amount_at_risk: float
+    case_id: str | None
+
+
+class ProviderPaymentsResponse(BaseModel):
+    items: list[ProviderPaymentItem]
+    total: int
+    data_mode: str = "LIVE"
+    source_label: str = "LIVE — RAZORPAY"
+
+
+class ProviderEventItem(BaseModel):
+    provider_event_id: str
+    event_type: str | None
+    event_id: str | None
+    provider: str | None
+    amount: float | None
+    currency: str | None
+    status: str | None
+    signature_verified: bool
+    processing_status: str
+    received_at: datetime | None
+    payload_summary: dict[str, str] | None = None
+
+
+class ProviderEventsAllResponse(BaseModel):
+    items: list[ProviderEventItem]
+    total: int
+    data_mode: str = "LIVE"
+    source_label: str = "LIVE — RAZORPAY"
+
+
+def live_payments(session: Session = Depends(get_session)) -> ProviderPaymentsResponse:  # type: ignore[valid-type]
+    payments = (
+        session.query(Payment)
+        .filter(Payment.environment == Environment.RAZORPAY_TEST)
+        .all()
+    )
+    items = []
+    for p in payments:
+        case = session.query(RecoveryCase).filter(RecoveryCase.payment_id == p.payment_id).first()
+        items.append(ProviderPaymentItem(
+            payment_id=p.payment_id,
+            provider_payment_id=p.provider_payment_id,
+            provider_order_id=p.provider_order_id,
+            amount=float(p.amount) if p.amount else 0.0,
+            currency=p.currency or "INR",
+            status=str(p.status.value) if hasattr(p.status, "value") else str(p.status) if p.status else "unknown",
+            failure_reason=str(p.failure_reason.value) if hasattr(p.failure_reason, "value") else str(p.failure_reason) if p.failure_reason else None,
+            failure_severity=str(p.failure_severity.value) if hasattr(p.failure_severity, "value") else str(p.failure_severity) if p.failure_severity else None,
+            environment=str(p.environment.value) if hasattr(p.environment, "value") else str(p.environment),
+            provider=str(p.provider) if p.provider else None,
+            retry_count=p.retry_count or 0,
+            amount_at_risk=float(case.amount_at_risk) if case else float(p.amount or 0),
+            case_id=case.case_id if case else None,
+        ))
+    return ProviderPaymentsResponse(
+        items=items,
+        total=len(items),
+        data_mode=LIVE,
+        source_label=LIVE_LABEL,
+    )
+
+
+def live_provider_events(session: Session = Depends(get_session)) -> ProviderEventsAllResponse:  # type: ignore[valid-type]
+    events = (
+        session.query(ProviderEvent)
+        .filter(ProviderEvent.provider == "razorpay")
+        .order_by(desc(ProviderEvent.received_at))
+        .all()
+    )
+    items = []
+    for ev in events:
+        payload = {}
+        try:
+            if ev.normalized_payload and isinstance(ev.normalized_payload, dict):
+                payload = {k: str(v)[:200] for k, v in ev.normalized_payload.items()}
+        except Exception:
+            payload = {}
+        amt = None
+        if payload.get("amount"):
+            try:
+                amt = float(payload["amount"])
+            except (ValueError, TypeError):
+                amt = None
+        items.append(ProviderEventItem(
+            provider_event_id=ev.provider_event_id or "",
+            event_type=str(ev.event_type) if ev.event_type else None,
+            event_id=str(ev.event_id) if ev.event_id else None,
+            provider=str(ev.provider) if ev.provider else None,
+            amount=amt,
+            currency=payload.get("currency"),
+            status=payload.get("status"),
+            signature_verified=bool(ev.signature_verified),
+            processing_status=str(ev.processing_status) if ev.processing_status else "unknown",
+            received_at=ev.received_at,
+            payload_summary=payload or None,
+        ))
+    return ProviderEventsAllResponse(
+        items=items,
+        total=len(items),
+        data_mode=LIVE,
+        source_label=LIVE_LABEL,
+    )
+
+router.get("/payments", response_model=ProviderPaymentsResponse)(live_payments)
+router.get("/provider-events", response_model=ProviderEventsAllResponse)(live_provider_events)
 
 eval_router = APIRouter(prefix="/evaluation", tags=["evaluation"])
 eval_router.get("/metrics", response_model=EvaluationBreakdown)(evaluation_metrics)

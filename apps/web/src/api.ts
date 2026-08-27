@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:8002/api'
+const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:8004/api'
 
 export type CaseSummary = {
   case_id: string
@@ -142,7 +142,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  dataMode: () => request<DataModeInfo>('/queue/data-mode'),
+  mode: () => request<DataModeInfo>('/queue/data-mode'),
   evaluationMetrics: () => request<EvaluationMetrics>('/evaluation/metrics'),
   stats: () => request<QueueStats>('/queue/stats'),
   outcomes: () => request<Outcomes>('/queue/outcomes'),
@@ -157,4 +157,6 @@ export const api = {
   providerEvents: (id: string) => request<ProviderEventsResponse>(`/cases/${id}/provider-events`),
   policy: () => request<Policy>('/policy'),
   updatePolicy: (policy: Policy) => request<Policy>('/policy', { method: 'PUT', body: JSON.stringify(policy) }),
+  livePayments: () => request<{ items: { payment_id: string; provider_payment_id: string | null; provider_order_id: string | null; amount: number; status: string; environment: string; provider: string | null; amount_at_risk: number; case_id: string | null }[]; total: number; data_mode: string; source_label: string }>('/queue/payments'),
+  liveProviderEvents: () => request<{ items: { provider_event_id: string; event_type: string | null; event_id: string | null; provider: string | null; amount: number | null; status: string | null; signature_verified: boolean; processing_status: string; received_at: string; payload_summary: Record<string, string> | null }[]; total: number; data_mode: string; source_label: string }>('/queue/provider-events'),
 }

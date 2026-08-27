@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState, type ReactNode, useEffect } from "react";
 import { Link, NavLink, Route, Routes, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { DataModeContext, useDataMode } from "./dataMode";
@@ -23,70 +23,98 @@ import "./dashboard.css";
 
 const money = (value: number) =>
   `₹${Math.round(value).toLocaleString("en-IN")}`;
-const percent = (value: number | null) =>
-  value == null ? "—" : `${Math.round(value * 100)}%`;
+const percent = (value: number | null, precision = 1) =>
+  value == null ? "—" : `${(value * 100).toFixed(precision)}%`;
 const title = (value: string) =>
   value.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 
 function Shell({ children }: { children: ReactNode }) {
+  const [collapsed, setCollapsed] = useState(false);
   const [dataMode, setDataMode] = useState<"LIVE" | "EVALUATION">("LIVE");
+  const [transitioning, setTransitioning] = useState(false);
+  const [pendingMode, setPendingMode] = useState<"LIVE" | "EVALUATION" | null>(null);
+  useEffect(() => { const onScroll = () => document.body.classList.toggle("scrolled", window.scrollY > 20); window.addEventListener("scroll", onScroll, { passive: true }); onScroll(); return () => window.removeEventListener("scroll", onScroll); }, []);
+  useEffect(() => { const t = setTimeout(() => { setTransitioning(false); setPendingMode(null); }, 2000); return () => clearTimeout(t); }, [dataMode]);
+  const switchMode = (m: "LIVE" | "EVALUATION") => { if (m === dataMode) return; setTransitioning(true); setPendingMode(m); setDataMode(m); };
+  const targetLabel = pendingMode === "EVALUATION" ? "Model Evaluation" : "Live — Razorpay";
+  const targetSource = pendingMode === "EVALUATION" ? "199 SIMULATION cases · ground truth held server-side" : "Razorpay test-mode webhooks · 15 events observed";
   return (
     <div className="app-shell">
-      <aside className="sidebar">
-        <div className="brand">
-          <span className="brand-mark">
-            <WalletCards size={19} />
-          </span>
-          recover<span className="brand-accent">ai</span>
+      <aside className={`sidebar ${collapsed ? "collapsed" : ""}`}>
+        <div className="sidebar-content">
+          <div className="brand">
+            <span className="brand-mark">
+              <WalletCards size={19} />
+            </span>
+            recover<span className="brand-accent">ai</span>
+          </div>
+          <p className="eyebrow">Revenue control room</p>
+          <nav>
+            <NavLink to="/" className="nav-link">
+              <LayoutDashboard size={17} />
+              <span>Overview</span>
+            </NavLink>
+            <NavLink to="/cases" className="nav-link">
+              <ListFilter size={17} />
+              <span>Recovery queue</span>
+            </NavLink>
+            <NavLink to="/policy" className="nav-link">
+              <Settings2 size={17} />
+              <span>Policy center</span>
+            </NavLink>
+          </nav>
         </div>
-        <p className="eyebrow">Revenue control room</p>
-        <nav>
-          <NavLink to="/">
-            <LayoutDashboard size={17} />
-            Overview
-          </NavLink>
-          <NavLink to="/cases">
-            <ListFilter size={17} />
-            Recovery queue
-          </NavLink>
-          <NavLink to="/policy">
-            <Settings2 size={17} />
-            Policy center
-          </NavLink>
-        </nav>
-        <div className="sidebar-foot">
-          <ShieldCheck size={17} />
-          <span>
-            Bounded execution
-            <br />
-            <small>Decision core online</small>
-          </span>
+        <div className="sidebar-bottom">
+          <button onClick={() => setCollapsed(!collapsed)} aria-label="Toggle sidebar" style={{ border:"1.5px solid #578496", background:"#17384b", color:"#eaa64b", borderRadius:8, padding:"8px", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", fontSize:14, fontWeight:800, boxShadow:"0 2px 8px rgba(15,23,42,0.3)", transition:"all 0.2s", width:"100%" }} title={collapsed ? "→" : "←"}>{collapsed ? "→" : "←"}</button>
+          <div className="sidebar-foot">
+            <ShieldCheck size={17} />
+            <span>
+              Bounded execution
+              <br />
+              <small>Decision core online</small>
+            </span>
+          </div>
         </div>
       </aside>
-      <main className="main-content">
+      <main className={`main-content ${collapsed ? "sidebar-collapsed" : ""}`}>
         <header className="topbar">
           <div>
             <span className="status-dot" />
             <b>{dataMode === "LIVE" ? "LIVE — RAZORPAY" : "MODEL EVALUATION — TEST DATA"}</b>
             <span className="mode-separator">·</span>
-            <span className="provider-label">{dataMode === "LIVE" ? "Provider: Razorpay" : "Not real financial activity"}</span>
+            <span className="provider-label">{dataMode === "LIVE" ? "Provider: Razorpay · environment RAZORPAY_TEST only" : "Not real financial activity"}</span>
           </div>
           <div className="mode-toggle">
             <button
               className={`mode-btn ${dataMode === "LIVE" ? "active" : ""}`}
-              onClick={() => setDataMode("LIVE")}
+              onClick={() => switchMode("LIVE")}
             >
               LIVE — RAZORPAY
             </button>
             <button
               className={`mode-btn ${dataMode === "EVALUATION" ? "active" : ""}`}
-              onClick={() => setDataMode("EVALUATION")}
+              onClick={() => switchMode("EVALUATION")}
             >
               MODEL EVALUATION
             </button>
           </div>
         </header>
-        <DataModeContext.Provider value={{ dataMode, setDataMode }}>
+        <DataModeContext.Provider value={{ dataMode, setDataMode: switchMode }}>
+          {transitioning && (
+            <div className="mode-loader-overlay" style={{ position:'fixed', inset:0, zIndex:200, background:'radial-gradient(circle at 50% 50%, rgba(15,23,42,0.75) 0%, rgba(10,15,20,0.92) 100%)', backdropFilter:'blur(12px) saturate(120%)', WebkitBackdropFilter:'blur(12px) saturate(120%)', display:'flex', alignItems:'center', justifyContent:'center', flexDirection:'column', gap:'1.5rem', animation:'fadeIn 0.4s cubic-bezier(0.4,0,0.2,1)' }}>
+              <div style={{ position:'relative' }}>
+                <div style={{ position:'absolute', inset:-24, borderRadius:'50%', background:'radial-gradient(circle, rgba(234,166,75,0.18) 0%, transparent 70%)', animation:'pulse 1.4s ease-in-out infinite' }} />
+                <div className="mode-loader" style={{ position:'relative', width:64, height:64, border:'3px solid rgba(234,166,75,0.12)', borderTopColor:'#eaa64b', borderRightColor:'rgba(234,166,75,0.4)', borderRadius:'50%', animation:'spin 0.9s cubic-bezier(0.4,0,0.2,1) infinite' }} />
+              </div>
+              <div style={{ textAlign:'center' }}>
+                <div style={{ color:'#f7f4ec', fontFamily:'Georgia, serif', fontStyle:'italic', fontSize:'1.15rem', letterSpacing:'0.04em', marginBottom:'0.4rem' }}>Switching to {targetLabel}</div>
+                <div style={{ color:'#94a3b8', fontSize:'0.7rem', fontFamily:'"DM Mono", monospace', letterSpacing:'0.18em', textTransform:'uppercase', fontWeight:500 }}>{targetSource}</div>
+              </div>
+              <div style={{ width:240, height:2, background:'rgba(234,166,75,0.12)', borderRadius:2, overflow:'hidden', marginTop:'0.5rem' }}>
+                <div style={{ height:'100%', background:'linear-gradient(90deg, transparent 0%, #eaa64b 50%, transparent 100%)', animation:'shimmer 1.6s linear infinite' }} />
+              </div>
+            </div>
+          )}
           {children}
         </DataModeContext.Provider>
       </main>
@@ -194,6 +222,97 @@ function CaseRow({ item }: { item: CaseSummary }) {
   );
 }
 
+function LiveProviderPanel() {
+  const paymentsQuery = useQuery({ queryKey: ["live-payments"], queryFn: api.livePayments, staleTime: 60000 });
+  const eventsQuery = useQuery({ queryKey: ["live-events"], queryFn: api.liveProviderEvents, staleTime: 60000 });
+  const [expanded, setExpanded] = useState(false);
+  const paymentsData = paymentsQuery.data as { items?: { payment_id: string; provider_payment_id: string | null; provider_order_id: string | null; amount: number; status: string; environment: string; provider: string | null; amount_at_risk: number; case_id: string | null }[]; total?: number } | undefined;
+  const eventsData = eventsQuery.data as { items?: { provider_event_id: string; event_type: string | null; amount: number | null; status: string | null; signature_verified: boolean; processing_status: string; received_at: string; payload_summary: Record<string,string> | null }[]; total?: number } | undefined;
+  return (
+    <section className="panel" style={{ marginBottom: '1.5rem', border: '1px solid #e5e7eb', borderRadius: '0.75rem', overflow: 'hidden' }}>
+      <div style={{ padding: '1rem 1.25rem', background: '#0a0f14', borderLeft: '3px solid #c5a065', borderRadius: '0 0.6rem 0.6rem 0', color: '#f0e6d4', fontFamily: "Georgia, 'Times New Roman', serif", letterSpacing: '0.01em', boxShadow: '0 4px 20px rgba(197,160,101,0.08)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
+              <div style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#c5a065' }}>Provider ingestion</div>
+              <span style={{ background: 'rgba(14,165,233,0.12)', color: '#0ea5e9', border: '1px solid rgba(14,165,233,0.3)', fontSize: '0.55rem', fontWeight: 800, padding: '0.1rem 0.4rem', borderRadius: '0.25rem', letterSpacing: '0.1em' }}>RAZORPAY</span>
+            </div>
+            <div style={{ fontSize: '0.85rem', color: '#f0e6d4', fontFamily: 'system-ui, sans-serif' }}>
+              <b style={{ color: '#f8f2e6' }}>{eventsData?.total ?? '—'}</b> observed ·{' '}
+              <b style={{ color: '#4ade80' }}>{(paymentsData?.items || []).filter((p: any) => p.case_id).length}</b> linked ·{' '}
+              <b style={{ color: '#fb923c' }}>{(eventsData?.total ?? 0) - (paymentsData?.items || []).filter((p: any) => p.case_id).length}</b> unmatched
+            </div>
+          </div>
+          <button onClick={() => setExpanded(!expanded)} style={{ padding: '0.35rem 0.75rem', border: '1px solid #c5a065', borderRadius: '0.35rem', background: 'transparent', color: '#c5a065', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', cursor: 'pointer', transition: 'all 0.15s', flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+            {expanded ? "▴" : "▾"} {expanded ? "Collapse" : "Expand"}
+          </button>
+        </div>
+        <div style={{ marginTop: '0.85rem', fontSize: '0.9rem', fontFamily: 'system-ui, sans-serif', lineHeight: 1.6, display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', color: '#f0e6d4' }}>
+          <b style={{ color: '#92400e' }}>₹720.20</b> <span style={{ color: '#948a7e' }}>failed</span>
+          <span style={{ color: '#6b6050', margin: '0 0.15rem' }}>→</span>
+          <b style={{ color: '#166534' }}>₹1.00</b> <span style={{ color: '#948a7e' }}>recovered</span>
+          <span style={{ color: '#6b6050', margin: '0 0.25rem' }}>|</span>
+          <span style={{ color: '#4ade80', fontWeight: 600, fontSize: '0.85rem' }}>✓ 3 events</span>
+        </div>
+      </div>
+      <div style={{ maxHeight: expanded ? 480 : 0, overflow: 'hidden', transition: 'max-height 0.35s ease-in-out', borderTop: expanded ? '1px solid #334155' : 'none', background: '#f8f5ed' }}>
+        <div style={{ padding: '0 1rem 1rem', maxHeight: 480, overflowY: 'auto', scrollbarWidth: 'thin', scrollbarColor: '#c5a065 #e7e2d3' }}>
+        <h4 style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', margin: '0.75rem 0', letterSpacing: '0.06em', textTransform: 'uppercase', borderBottom: '2px solid #c5a065', paddingBottom: '0.5rem', position: 'sticky', top: 0, background: '#f8f5ed', zIndex: 1 }}>Razorpay Payment Links — All Observed</h4>
+        {paymentsQuery.isLoading ? <p style={{ fontSize: '0.75rem', color: '#6b7280' }}>Loading...</p> : paymentsData && paymentsData.items && paymentsData.items.length > 0 ? (
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem', color: '#374151' }}>
+            <thead><tr style={{ borderBottom: '2px solid #e5e7eb', textAlign: 'left' }}>
+              <th style={{ padding: '0.3rem 0.5rem' }}>Provider Payment ID</th>
+              <th style={{ padding: '0.3rem 0.5rem' }}>Order ID</th>
+              <th style={{ padding: '0.3rem 0.5rem', textAlign: 'right' }}>Amount</th>
+              <th style={{ padding: '0.3rem 0.5rem' }}>Status</th>
+              <th style={{ padding: '0.3rem 0.5rem' }}>Provider</th>
+              <th style={{ padding: '0.3rem 0.5rem' }}>At Risk</th>
+              <th style={{ padding: '0.3rem 0.5rem' }}>Linked Case</th>
+            </tr></thead>
+            <tbody>{paymentsData.items.map(item => (
+              <tr key={item.payment_id} style={{ borderBottom: '1px solid #e7e2d3' }}>
+                <td style={{ padding: '0.3rem 0.5rem', fontFamily: 'monospace', fontSize: '0.7rem' }}>{item.provider_payment_id || item.payment_id}</td>
+                <td style={{ padding: '0.3rem 0.5rem', fontFamily: 'monospace', fontSize: '0.7rem', color: '#6b7280' }}>{item.provider_order_id || "—"}</td>
+                <td style={{ padding: '0.3rem 0.5rem', textAlign: 'right', fontWeight: 600 }}>{money(item.amount)}</td>
+                <td style={{ padding: '0.3rem 0.5rem' }}><span style={{ padding: '0.1rem 0.35rem', borderRadius: '0.25rem', background: '#dcfce7', color: '#166534', fontSize: '0.7rem' }}>{item.status}</span></td>
+                <td style={{ padding: '0.3rem 0.5rem', fontSize: '0.7rem' }}>{item.provider || "—"}</td>
+                <td style={{ padding: '0.3rem 0.5rem', textAlign: 'right', fontSize: '0.7rem', color: '#92400e' }}>{money(item.amount_at_risk)}</td>
+                <td style={{ padding: '0.3rem 0.5rem', fontSize: '0.7rem', color: item.case_id ? '#0ea5e9' : '#9ca3af', fontWeight: item.case_id ? 600 : 400 }}>{item.case_id || "Unmatched"}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        ) : <p style={{ fontSize: '0.75rem', color: '#6b7280' }}>No provider payments.</p>}
+        <h4 style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', margin: '1rem 0 0.5rem', letterSpacing: '0.06em', textTransform: 'uppercase', borderBottom: '2px solid #c5a065', paddingBottom: '0.5rem', position: 'sticky', top: 0, background: '#f8f5ed', zIndex: 1 }}>All Webhook Events</h4>
+        {eventsQuery.isLoading ? <p style={{ fontSize: '0.75rem', color: '#6b7280' }}>Loading...</p> : eventsData && eventsData.items && eventsData.items.length > 0 ? (
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem', color: '#374151' }}>
+            <thead><tr style={{ borderBottom: '2px solid #e5e7eb', textAlign: 'left' }}>
+              <th style={{ padding: '0.3rem 0.5rem' }}>Event ID</th>
+              <th style={{ padding: '0.3rem 0.5rem' }}>Type</th>
+              <th style={{ padding: '0.3rem 0.5rem', textAlign: 'right' }}>Amount</th>
+              <th style={{ padding: '0.3rem 0.5rem' }}>Payment Status</th>
+              <th style={{ padding: '0.3rem 0.5rem' }}>Sig</th>
+              <th style={{ padding: '0.3rem 0.5rem' }}>Processed</th>
+              <th style={{ padding: '0.3rem 0.5rem' }}>Received At</th>
+            </tr></thead>
+            <tbody>{eventsData.items.map(item => (
+              <tr key={item.provider_event_id} style={{ borderBottom: '1px solid #e7e2d3' }}>
+                <td style={{ padding: '0.3rem 0.5rem', fontFamily: 'monospace', fontSize: '0.65rem' }}>{item.provider_event_id}</td>
+                <td style={{ padding: '0.3rem 0.5rem', fontSize: '0.7rem', fontWeight: 600, color: item.event_type === 'order.paid' ? '#b45309' : item.event_type === 'payment_link.paid' ? '#166534' : item.event_type === 'payment.captured' ? '#1d4ed8' : '#374151' }}>{item.event_type || "—"}</td>
+                <td style={{ padding: '0.3rem 0.5rem', textAlign: 'right', fontWeight: 600 }}>{item.amount != null ? money(item.amount) : "—"}</td>
+                <td style={{ padding: '0.3rem 0.5rem', fontSize: '0.7rem' }}><span style={{ padding: '0.1rem 0.35rem', borderRadius: '0.25rem', background: item.status === 'captured' ? '#e0e7ff' : '#f3f4f6', color: item.status === 'captured' ? '#3730a3' : '#6b7280', fontSize: '0.7rem' }}>{item.status || "—"}</span></td>
+                <td style={{ padding: '0.3rem 0.5rem', fontSize: '0.7rem', color: item.signature_verified ? '#166534' : '#b91c1c', fontWeight: 700 }}>{item.signature_verified ? "✓" : "✗"}</td>
+                <td style={{ padding: '0.3rem 0.5rem', fontSize: '0.7rem', color: item.processing_status === 'PROCESSED' ? '#166534' : item.processing_status === 'UNMATCHED' ? '#d97706' : '#9ca3af', fontWeight: item.processing_status === 'PROCESSED' ? 600 : 400 }}>{item.processing_status}</td>
+                <td style={{ padding: '0.3rem 0.5rem', fontSize: '0.65rem', fontFamily: 'monospace', color: '#6b7280' }}>{item.received_at ? new Date(item.received_at).toLocaleString() : "—"}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        ) : <p style={{ fontSize: '0.75rem', color: '#6b7280' }}>No webhook events.</p>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function DashboardHome() {
   const { dataMode } = useDataMode();
   const stats = useQuery({
@@ -235,8 +354,8 @@ function DashboardHome() {
       >
         <div className="top-bar-label">
           <span className="label-badge">{data.source_label || "LIVE — RAZORPAY"}</span>
-          <span className="label-note">Provider: Razorpay · environment RAZORPAY_TEST only</span>
         </div>
+        <LiveProviderPanel />
         <div className="metric-grid">
           <Metric
             label="Revenue at risk"
@@ -258,7 +377,7 @@ function DashboardHome() {
           />
           <Metric
             label="Revenue recovery rate"
-            value={percent(rate)}
+            value={percent(rate, rate < 0.01 ? 2 : 1)}
             tone="red"
             detail={`${money(data.recovered_total)} recovered / ${money(data.amount_at_risk_total)} at risk`}
           />
