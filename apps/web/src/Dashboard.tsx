@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Link, NavLink, Route, Routes, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { DataModeContext, useDataMode } from "./dataMode";
 import {
   ArrowUpRight,
   Check,
@@ -16,7 +17,7 @@ import {
   WalletCards,
 } from "lucide-react";
 import { api } from "./api";
-import type { CaseSummary, Policy } from "./api";
+import type { CaseSummary, EvaluationMetrics, Outcomes, Policy, QueueStats } from "./api";
 import QueuePage from "./QueuePage";
 import "./dashboard.css";
 
@@ -28,6 +29,7 @@ const title = (value: string) =>
   value.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 
 function Shell({ children }: { children: ReactNode }) {
+  const [dataMode, setDataMode] = useState<"LIVE" | "EVALUATION">("LIVE");
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -65,17 +67,33 @@ function Shell({ children }: { children: ReactNode }) {
         <header className="topbar">
           <div>
             <span className="status-dot" />
-            SIMULATION MODE · Provider: RecoverAI Simulator
+            <b>{dataMode === "LIVE" ? "LIVE — RAZORPAY" : "MODEL EVALUATION — TEST DATA"}</b>
+            <span className="mode-separator">·</span>
+            <span className="provider-label">{dataMode === "LIVE" ? "Provider: Razorpay" : "Not real financial activity"}</span>
           </div>
-          <Link className="seed-link" to="/cases">
-            Open queue <ArrowUpRight size={15} />
-          </Link>
+          <div className="mode-toggle">
+            <button
+              className={`mode-btn ${dataMode === "LIVE" ? "active" : ""}`}
+              onClick={() => setDataMode("LIVE")}
+            >
+              LIVE — RAZORPAY
+            </button>
+            <button
+              className={`mode-btn ${dataMode === "EVALUATION" ? "active" : ""}`}
+              onClick={() => setDataMode("EVALUATION")}
+            >
+              MODEL EVALUATION
+            </button>
+          </div>
         </header>
-        {children}
+        <DataModeContext.Provider value={{ dataMode, setDataMode }}>
+          {children}
+        </DataModeContext.Provider>
       </main>
     </div>
   );
 }
+
 function Loading() {
   return (
     <div className="loading">
@@ -177,142 +195,216 @@ function CaseRow({ item }: { item: CaseSummary }) {
 }
 
 function DashboardHome() {
-  const stats = useQuery({ queryKey: ["stats"], queryFn: api.stats });
-  const outcomes = useQuery({ queryKey: ["outcomes"], queryFn: api.outcomes });
-  const cases = useQuery({ queryKey: ["cases"], queryFn: api.cases });
-  if (stats.isLoading || outcomes.isLoading || cases.isLoading)
+  const { dataMode } = useDataMode();
+  const stats = useQuery({
+    queryKey: ["stats", dataMode],
+    queryFn: () => (dataMode === "LIVE" ? api.stats() : api.evaluationMetrics()),
+  });
+  const outcomes = useQuery({
+    queryKey: ["outcomes", "LIVE"],
+    queryFn: api.outcomes,
+    enabled: dataMode === "LIVE",
+  });
+  const cases = useQuery({
+    queryKey: ["cases", dataMode],
+    queryFn: () => api.cases(dataMode),
+    enabled: dataMode === "LIVE",
+  });
+  if (dataMode === "LIVE") {
+    if (stats.isLoading || outcomes.isLoading || cases.isLoading) return <Loading />;
+    if (stats.error || outcomes.error || cases.error)
+      return <ErrorState message="Recovery data is unavailable." />;
+  } else if (stats.isLoading) {
     return <Loading />;
-  if (stats.error || outcomes.error || cases.error)
-    return <ErrorState message="Recovery data is unavailable." />;
-  const data = stats.data!;
-  const recoveredCases =
-    data.by_status.RECOVERED ?? data.by_status.recovered ?? 0;
-  const rate = data.amount_at_risk_total
-    ? data.recovered_total / data.amount_at_risk_total
-    : 0;
+  } else if (stats.error) {
+    return <ErrorState message="Evaluation data is unavailable." />;
+  }
+
+  if (dataMode === "LIVE") {
+    const data = stats.data! as QueueStats;
+    const recoveredCases =
+      data.by_status?.RECOVERED ?? data.by_status?.recovered ?? 0;
+    const rate = data.amount_at_risk_total
+      ? data.recovered_total / data.amount_at_risk_total
+      : 0;
+    return (
+      <Page
+        intro="Executive recovery dashboard"
+        heading="Money detected → money recovered"
+        subheading="Razorpay test-mode cases persisted in recoverai.db. Metrics come from GET /api/queue/stats, not from evaluation fixtures."
+      >
+        <div className="top-bar-label">
+          <span className="label-badge">{data.source_label || "LIVE — RAZORPAY"}</span>
+          <span className="label-note">Provider: Razorpay · environment RAZORPAY_TEST only</span>
+        </div>
+        <div className="metric-grid">
+          <Metric
+            label="Revenue at risk"
+            value={money(data.amount_at_risk_total)}
+            tone="amber"
+            detail={`${data.total_cases} cases in queue`}
+          />
+          <Metric
+            label="Recovered revenue"
+            value={money(data.recovered_total)}
+            tone="green"
+            detail={`${recoveredCases} of ${data.total_cases} cases recovered`}
+          />
+          <Metric
+            label="Net recovered"
+            value={money(data.net_recovery_total)}
+            tone="blue"
+            detail="After cost and discount"
+          />
+          <Metric
+            label="Revenue recovery rate"
+            value={percent(rate)}
+            tone="red"
+            detail={`${money(data.recovered_total)} recovered / ${money(data.amount_at_risk_total)} at risk`}
+          />
+        </div>
+        <div className="dashboard-grid">
+          <section className="panel evidence">
+            <PanelHeading eyebrow="Batch evidence" heading="The recovery ledger" link="/cases" />
+            <div className="ledger">
+              <div>
+                <span>Cases evaluated</span>
+                <strong>{data.total_cases}</strong>
+              </div>
+              <div>
+                <span>Recovered value</span>
+                <strong>{money(data.recovered_total)}</strong>
+              </div>
+              <div>
+                <span>Recovered cases</span>
+                <strong>{recoveredCases} of {data.total_cases}</strong>
+              </div>
+            </div>
+            <div className="progress-track">
+              <span style={{ width: `${Math.min(rate * 100, 100)}%` }} />
+            </div>
+            <p className="muted">Revenue recovery rate = recovered revenue ÷ revenue at risk. Net recovered is the persisted recovered amount after costs and discounts.</p>
+          </section>
+          <section className="panel">
+            <PanelHeading eyebrow="Where to focus" heading="Top causes" />
+            <div className="cause-list">
+              {(data.top_reasons || []).map((reason: any, index: number) => (
+                <div className="cause-row" key={reason?.reason || index}>
+                  <span className="rank">0{index + 1}</span>
+                  <span>{title(reason?.reason || "unknown")}</span>
+                  <strong>{reason?.count || 0}</strong>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+        <section className="panel outcomes">
+          <PanelHeading eyebrow="Measured outcomes" heading="Recovery by intervention" link="/cases" />
+          {(outcomes.data as Outcomes)?.by_action?.length ? (
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Intervention</th><th>Cases</th><th>Recovered</th><th>Rate</th><th>Net recovered</th></tr>
+                </thead>
+                <tbody>
+                  {(outcomes.data as Outcomes)?.by_action.map((item) => (
+                    <tr key={item.action}>
+                      <td><span className="action-pill">{title(item.action)}</span></td>
+                      <td>{item.total_cases}</td>
+                      <td>{money(item.total_recovered)}</td>
+                      <td><b>{percent(item.recovery_rate)}</b></td>
+                      <td>{money(item.total_net_recovery)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p className="muted">Execute cases to populate measured intervention outcomes.</p>
+          )}
+        </section>
+        <section className="panel recent">
+          <PanelHeading eyebrow="Queue pulse" heading="Highest value cases" link="/cases" />
+          {(cases.data as { items: CaseSummary[] })?.items?.length ? (
+            (cases.data as { items: CaseSummary[] }).items.slice(0, 4).map((item) => (
+              <CaseRow key={item.case_id} item={item} />
+            ))
+          ) : (
+            <p className="muted">No Razorpay-backed live cases in the database yet.</p>
+          )}
+        </section>
+      </Page>
+    );
+  }
+
+  const evData = stats.data as EvaluationMetrics;
+  const interventionEntries = Object.entries(evData.by_intervention_type || {});
+  const reasonEntries = Object.entries(evData.by_failure_reason || {});
   return (
     <Page
-      intro="Executive recovery dashboard"
-      heading="Money detected → money recovered"
-      subheading="A live view of where revenue is at risk, what the control brain chose, and what actually came back."
+      intro="Model evaluation — test data"
+      heading="Model Evaluation — TEST DATA"
+      subheading="RecoverAI decision-engine metrics on seeded SIMULATION cases. This is not Razorpay financial activity."
     >
+      <div className="top-bar-label">
+        <span className="label-badge">{evData.source_label}</span>
+        <span className="label-note">{evData.note}</span>
+      </div>
       <div className="metric-grid">
-        <Metric
-          label="Revenue at risk"
-          value={money(data.amount_at_risk_total)}
-          tone="amber"
-          detail={`${data.total_cases} cases in queue`}
-        />
-        <Metric
-          label="Recovered revenue"
-          value={money(data.recovered_total)}
-          tone="green"
-          detail={`${recoveredCases} of ${data.total_cases} cases recovered`}
-        />
-        <Metric
-          label="Net recovered"
-          value={money(data.net_recovery_total)}
-          tone="blue"
-          detail="After cost and discount"
-        />
-        <Metric
-          label="Revenue recovery rate"
-          value={percent(rate)}
-          tone="red"
-          detail={`${money(data.recovered_total)} recovered / ${money(data.amount_at_risk_total)} at risk`}
-        />
-      </div>
-      <div className="dashboard-grid">
-        <section className="panel evidence">
-          <PanelHeading
-            eyebrow="Batch evidence"
-            heading="The recovery ledger"
-            link="/cases"
-          />
-          <div className="ledger">
-            <div>
-              <span>Cases evaluated</span>
-              <strong>{data.total_cases}</strong>
-            </div>
-            <div>
-              <span>Recovered value</span>
-              <strong>{money(data.recovered_total)}</strong>
-            </div>
-            <div>
-              <span>Recovered cases</span>
-              <strong>{recoveredCases} of {data.total_cases}</strong>
-            </div>
-          </div>
-          <div className="progress-track">
-            <span style={{ width: `${Math.min(rate * 100, 100)}%` }} />
-          </div>
-          <p className="muted">
-            Revenue recovery rate = recovered revenue ÷ revenue at risk. Net recovered is the persisted recovered amount after costs and discounts.
-          </p>
-        </section>
-        <section className="panel">
-          <PanelHeading eyebrow="Where to focus" heading="Top causes" />
-          <div className="cause-list">
-            {data.top_reasons.map((reason, index) => (
-              <div className="cause-row" key={reason.reason}>
-                <span className="rank">0{index + 1}</span>
-                <span>{title(reason.reason)}</span>
-                <strong>{reason.count}</strong>
-              </div>
-            ))}
-          </div>
-        </section>
-      </div>
-      <section className="panel outcomes">
-        <PanelHeading
-          eyebrow="Measured outcomes"
-          heading="Recovery by intervention"
-          link="/cases"
-        />
-        {outcomes.data!.by_action.length ? (
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Intervention</th>
-                  <th>Cases</th>
-                  <th>Recovered</th>
-                  <th>Rate</th>
-                  <th>Net recovered</th>
-                </tr>
-              </thead>
-              <tbody>
-                {outcomes.data!.by_action.map((item) => (
-                  <tr key={item.action}>
-                    <td>
-                      <span className="action-pill">{title(item.action)}</span>
-                    </td>
-                    <td>{item.total_cases}</td>
-                    <td>{money(item.total_recovered)}</td>
-                    <td>
-                      <b>{percent(item.recovery_rate)}</b>
-                    </td>
-                    <td>{money(item.total_net_recovery)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          <p className="muted">
-            Execute cases to populate measured intervention outcomes.
-          </p>
+        <Metric label="Cases evaluated" value={String(evData.total_cases_evaluated)} tone="gray" detail={evData.dataset_version} />
+        <Metric label="Recovery opportunities" value={String(evData.recovery_opportunities_identified)} tone="green" detail="Flagged by recovery probability" />
+        <Metric label="Recoverable cases" value={String(evData.cases_with_affinity_above_threshold)} tone="green" detail="Hidden labels stay server-side" />
+        <Metric label="Recovery rate" value={percent(evData.recovery_rate)} tone="green" detail="Recovered amount ÷ amount at risk" />
+        <Metric label="Expected recovery" value={money(evData.expected_recovery)} tone="blue" detail="Persisted net recovery in the fixture" />
+        <Metric label="Potential recovery" value={money(evData.potential_recovery)} tone="amber" detail="Fixture amount at risk — not live revenue" />
+        {evData.correct_recovery_decisions != null && (
+          <Metric label="Correct decisions" value={String(evData.correct_recovery_decisions)} tone="red" detail="Against server-side ground truth" />
         )}
+        {evData.precision != null && (
+          <Metric label="Precision" value={percent(evData.precision)} tone="red" detail="Flagged vs recoverable labels" />
+        )}
+        {evData.recall != null && (
+          <Metric label="Recall" value={percent(evData.recall)} tone="red" detail="Recoverable cases that were flagged" />
+        )}
+      </div>
+      <section className="panel">
+        <PanelHeading eyebrow="Evaluation dataset" heading="Dataset info" />
+        <div className="info-row">
+          <span>Dataset</span>
+          <b>{evData.dataset_version}</b>
+        </div>
+        <div className="info-row">
+          <span>Ground truth</span>
+          <b>Held server-side — not sent to the browser</b>
+        </div>
+        <div className="info-row">
+          <span>Evaluation source</span>
+          <b>{evData.source_label}</b>
+        </div>
+        <p className="muted">
+          GET /api/evaluation/metrics reads Payment.environment = SIMULATION only. Razorpay test rows are excluded.
+        </p>
       </section>
-      <section className="panel recent">
-        <PanelHeading
-          eyebrow="Queue pulse"
-          heading="Highest value cases"
-          link="/cases"
-        />
-        {cases.data!.items.slice(0, 4).map((item) => (
-          <CaseRow key={item.case_id} item={item} />
-        ))}
+      <section className="panel evaluation-breakdown">
+        <PanelHeading eyebrow="Breakdown" heading="Breakdown by intervention" />
+        {interventionEntries.length ? interventionEntries.map(([key, val]) => (
+          <div key={key} className="intervention-row">
+            <span>{title(key)}</span>
+            <span>Count: {val.count}</span>
+            <span>Recovery rate: {percent(val.recovery_rate)}</span>
+            <span>Recovered: {money(val.recovered)}</span>
+          </div>
+        )) : <p className="muted">No intervention breakdown in this fixture.</p>}
+      </section>
+      <section className="panel evaluation-breakdown">
+        <PanelHeading eyebrow="Breakdown" heading="Breakdown by failure reason" />
+        {reasonEntries.length ? reasonEntries.map(([key, val]) => (
+          <div key={key} className="intervention-row">
+            <span>{title(key)}</span>
+            <span>Count: {val.count}</span>
+            <span>Recovery rate: {percent(val.recovery_rate)}</span>
+          </div>
+        )) : <p className="muted">No failure-reason breakdown in this fixture.</p>}
       </section>
     </Page>
   );
@@ -343,6 +435,7 @@ function CaseDetailPage() {
       client.invalidateQueries({ queryKey: ["stats"] });
       client.invalidateQueries({ queryKey: ["outcomes"] });
       client.invalidateQueries({ queryKey: ["cases"] });
+      client.invalidateQueries({ queryKey: ["provider-events", id] });
     },
   });
   if (detail.isLoading || candidates.isLoading) return <Loading />;
@@ -359,6 +452,9 @@ function CaseDetailPage() {
   const blockedRecommendation = recommendedDecision?.decision === "BLOCKED";
   const approvalRequired = recommendedDecision?.decision === "APPROVAL_REQUIRED";
   const stopRecommendation = recommendation.chosen_action === "stop";
+  const isRazorpay = (item.provider ?? "").toLowerCase() === "razorpay" || Boolean(item.provider_payment_id);
+  const signatureVerified = providerItems.some((ev) => ev.signature_verified);
+  const recovered = item.status.toLowerCase() === "recovered";
   return (
     <div className="page">
       <Link className="back-link" to="/cases">
@@ -488,20 +584,38 @@ function CaseDetailPage() {
               <section className="panel">
           <PanelHeading eyebrow="Provider" heading="Payment Details" />
           <div style={{ display: "grid", gap: "0.5rem", gridTemplateColumns: "1fr 1fr" }}>
-            <Info label="Provider" value={String((item as any)?.provider ?? "—")} />
-            <Info label="Payment ID" value={String((item as any)?.provider_payment_id ?? item.payment?.payment_id ?? "—")} />
-            <Info label="Order ID" value={String((item as any)?.provider_order_id ?? "—")} />
-            <Info label="Link ID" value={String((item as any)?.provider_payment_link_id ?? "—")} />
-            <Info label="Amount" value={"—"} />
-            <Info label="Currency" value={"INR"} />
+            <Info label="Provider" value={item.provider ? title(item.provider) : "—"} />
+            <Info label="Payment ID" value={item.provider_payment_id ?? String(item.payment.payment_id ?? "—")} />
+            <Info label="Order ID" value={item.provider_order_id ?? "—"} />
+            <Info label="Link ID" value={item.provider_payment_link_id ?? "—"} />
+            <Info label="Amount" value={item.payment.amount == null ? "—" : money(Number(item.payment.amount))} />
+            <Info label="Currency" value={String(item.payment.currency ?? "INR")} />
           </div>
         </section>
+        {isRazorpay && (
+          <section className="panel provenance">
+            <PanelHeading eyebrow="Provenance" heading="SOURCE: RAZORPAY WEBHOOK" />
+            <ol className="provenance-steps">
+              <li className={providerItems.length ? "done" : ""}>Webhook received {providerItems.length ? "✓" : ""}</li>
+              <li className={signatureVerified ? "done" : ""}>Signature verified {signatureVerified ? "✓" : ""}</li>
+              <li className={providerItems.length ? "done" : ""}>Provider event persisted {providerItems.length ? "✓" : ""}</li>
+              <li className={item.provider_payment_id ? "done" : ""}>Matched to case {item.provider_payment_id ? "✓" : ""}</li>
+              <li className={item.audit_trail.some((e) => e.action === "RECONCILED_FROM_WEBHOOK") ? "done" : ""}>RecoverAI reconciliation {item.audit_trail.some((e) => e.action === "RECONCILED_FROM_WEBHOOK") ? "✓" : ""}</li>
+              <li className={recovered ? "done" : ""}>{recovered ? "RECOVERED ✓" : title(item.status)}</li>
+            </ol>
+            <p className="muted">
+              RecoverAI received the verified Razorpay payment event and applied its recovery/reconciliation logic.
+            </p>
+          </section>
+        )}
         <section className="panel">
           <PanelHeading eyebrow="RecoverAI" heading="RecoverAI Outcome" />
           <div style={{ display: "grid", gap: "0.5rem", gridTemplateColumns: "1fr 1fr" }}>
             <Info label="Status" value={String(item.status ?? "—")} />
-            <Info label="Recovered" value={item.recovered_amount ? String(item.recovered_amount) : "—"} />
-            <Info label="Net recovery" value={item.net_recovery ? String(item.net_recovery) : "—"} />
+            <Info label="Decision" value={item.decision ? title(item.decision) : "—"} />
+            <Info label="Recovered" value={money(Number(item.recovered_amount ?? 0))} />
+            <Info label="Net recovery" value={money(Number(item.net_recovery ?? 0))} />
+            <Info label="Updated" value={item.updated_at ? new Date(item.updated_at).toLocaleString() : "—"} />
           </div>
         </section>
         <section className="panel">

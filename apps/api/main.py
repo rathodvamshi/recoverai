@@ -58,7 +58,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # health stays open for monitoring; everything else is token-gated when configured
     app.include_router(health.router, prefix="/api")
     app.include_router(webhooks.router, prefix="/api")
-    for router in (queue.router, cases.router, policy.router, lab.router, admin.router):
+    for router in (queue.router, queue.eval_router, cases.router, policy.router, lab.router, admin.router):
         app.include_router(router, prefix="/api", dependencies=token_deps)
     return app
 

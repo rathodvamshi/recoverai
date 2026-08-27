@@ -30,6 +30,8 @@ class QueueStats(BaseModel):
     net_recovery_total: float
     avg_recovery_probability: float | None
     top_reasons: list[ReasonCount]
+    data_mode: str = "LIVE"  # "LIVE" or "EVALUATION"
+    source_label: str = "LIVE — RAZORPAY"  # for UI display
 
 
 class CustomerOut(BaseModel):
@@ -73,6 +75,8 @@ class CaseSummary(BaseModel):
     provider_order_id: str | None = None
     provider_case_reference: str | None = None
     provider_payment_link_id: str | None = None
+    updated_at: datetime | None = None
+    decision: str | None = None
 
 
 class AuditEventOut(BaseModel):
@@ -108,6 +112,8 @@ class ProviderEventOut(BaseModel):
 class CasesResponse(BaseModel):
     items: list[CaseSummary]
     total: int
+    data_mode: str = "LIVE"
+    source_label: str = "LIVE — RAZORPAY"
 
 
 class CandidateOut(BaseModel):
@@ -216,9 +222,38 @@ class OutcomeByCause(BaseModel):
     top_action: str | None
 
 
+class EvaluationBreakdown(BaseModel):
+    """Model evaluation metrics computed from fixture/test dataset with ground truth.
+    
+    ground-truth labels (true_affinity) exist only in simulation_secrets and are
+    NOT exposed to the model or policy engine at runtime. This lets us compute
+    honest precision/recall/false-positive numbers against the hidden ground truth.
+    """
+    total_cases_evaluated: int
+    cases_with_affinity_above_threshold: int  # cases where recovery was theoretically possible
+    recovery_opportunities_identified: int  # cases RecoverAI flagged for intervention
+    correct_recovery_decisions: int | None  # only if ground-truth labels exist (optional)
+    precision: float | None  # only if ground truth labels exist
+    recall: float | None
+    false_positive_rate: float | None
+    false_negative_rate: float | None
+    recovery_rate: float  # observed recovery rate in evaluation dataset
+    expected_recovery: float  # expected based on economics
+    potential_recovery: float  # maximum theoretically possible
+    by_intervention_type: dict[str, dict[str, float]]  # intervention -> {count, recovery_rate, amount}
+    by_failure_reason: dict[str, dict[str, float]]
+    by_severity: dict[str, dict[str, float]]
+    data_mode: str = "EVALUATION"
+    source_label: str = "MODEL EVALUATION — TEST DATA"
+    dataset_version: str = "simulation fixture"
+    note: str = "Evaluation/fixture data — not real financial transactions"
+
+
 class ProviderEventsResponse(BaseModel):
     case_id: str
     items: list[ProviderEventOut]
+    data_mode: str = "LIVE"
+    source_label: str = "LIVE — RAZORPAY"
 
 
 class QueueOutcomesResponse(BaseModel):
@@ -226,3 +261,13 @@ class QueueOutcomesResponse(BaseModel):
     by_cause: list[OutcomeByCause]
     overall_recovery_rate: float
     overall_net_recovery: float
+    data_mode: str = "LIVE"
+    source_label: str = "LIVE — RAZORPAY"
+
+
+class DataModeInfo(BaseModel):
+    """Snapshot of what data modes are available."""
+    live_case_count: int
+    evaluation_case_count: int
+    live_provider: str | None
+    evaluation_dataset_version: str | None

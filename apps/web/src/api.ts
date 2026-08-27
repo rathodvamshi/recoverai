@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:8000/api'
+const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:8002/api'
 
 export type CaseSummary = {
   case_id: string
@@ -17,6 +17,8 @@ export type CaseSummary = {
   provider_order_id: string | null
   provider_case_reference: string | null
   provider_payment_link_id: string | null
+  updated_at: string | null
+  decision: string | null
 }
 
 export type Candidate = {
@@ -83,13 +85,45 @@ export type QueueStats = {
   net_recovery_total: number
   avg_recovery_probability: number | null
   top_reasons: { reason: string; count: number }[]
+  data_mode: string
+  source_label: string
 }
 export type Outcomes = {
   by_action: { action: string; total_cases: number; recovered_cases: number; recovery_rate: number; total_recovered: number; total_net_recovery: number; avg_recovered_per_case: number }[]
   by_cause: { cause: string; total_cases: number; recovered_cases: number; recovery_rate: number; total_recovered: number; total_net_recovery: number; top_action: string | null }[]
   overall_recovery_rate: number
   overall_net_recovery: number
+  data_mode: string
+  source_label: string
 }
+export type DataModeInfo = {
+  live_case_count: number
+  evaluation_case_count: number
+  live_provider: string | null
+  evaluation_dataset_version: string | null
+}
+
+export type EvaluationMetrics = {
+  total_cases_evaluated: number
+  cases_with_affinity_above_threshold: number
+  recovery_opportunities_identified: number
+  correct_recovery_decisions: number | null
+  precision: number | null
+  recall: number | null
+  false_positive_rate: number | null
+  false_negative_rate: number | null
+  recovery_rate: number
+  expected_recovery: number
+  potential_recovery: number
+  by_intervention_type: Record<string, { count: number; recovery_rate: number; amount: number; recovered: number }>
+  by_failure_reason: Record<string, { count: number; recovery_rate: number; amount: number; recovered: number }>
+  by_severity: Record<string, { count: number; recovery_rate: number; amount: number; recovered: number }>
+  data_mode: string
+  source_label: string
+  dataset_version: string
+  note: string
+}
+
 export type Policy = {
   active: boolean
   auto_recovery_max_amount: number
@@ -108,9 +142,14 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  dataMode: () => request<DataModeInfo>('/queue/data-mode'),
+  evaluationMetrics: () => request<EvaluationMetrics>('/evaluation/metrics'),
   stats: () => request<QueueStats>('/queue/stats'),
   outcomes: () => request<Outcomes>('/queue/outcomes'),
-  cases: () => request<{ items: CaseSummary[]; total: number }>('/cases?limit=200'),
+  cases: (dataMode: 'LIVE' | 'EVALUATION' = 'LIVE') =>
+    request<{ items: CaseSummary[]; total: number; data_mode: string; source_label: string }>(
+      `/cases?limit=200&data_mode=${dataMode}`,
+    ),
   recommendations: (caseIds: string[]) => request<{ items: RecommendationItem[] }>('/cases/recommendations', { method: 'POST', body: JSON.stringify({ case_ids: caseIds }) }),
   detail: (id: string) => request<CaseDetail>(`/cases/${id}`),
   candidates: (id: string) => request<Recommendations>(`/cases/${id}/candidates`),
